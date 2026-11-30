@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr" data-phase="noon">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Airport 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="top-left">
+        <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5v5.5l-2 1.5v1.5l3.5-1 3.5 1V20l-2-1.5V13z"/></svg><span class="brand-text">Smart Airport</span></div>
+      </div>
+
+      <div class="top-center">
+        <div class="clock-block" title="Heure de la simulation">
+          <span class="clock" id="clock">--:--:--</span>
+          <span class="phase-name" id="phase-name">Midi</span>
+        </div>
+        <span class="vsep" aria-hidden="true"></span>
+        <div class="group" role="group" aria-label="Vitesse de la simulation">
+          <button class="ctl icon" id="btn-play" aria-label="Pause" title="Pause (espace)"><svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+          <div class="seg" id="seg-speed"></div>
+        </div>
+        <span class="vsep" aria-hidden="true"></span>
+        <div class="seg" id="seg-policy" role="group" aria-label="Politique du dispatcher" title="Politique du dispatcher"></div>
+        <span class="vsep" aria-hidden="true"></span>
+        <div class="dropdown" id="sky">
+          <button class="ctl" id="sky-btn" aria-haspopup="menu" aria-expanded="false" title="Moment de la journée">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M5.2 18.8 7 17M17 7l1.8-1.8"/></svg>
+            <span id="sky-label">Auto</span><span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="menu" id="sky-menu" role="menu" hidden></div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <span class="conn" id="conn" hidden></span>
+        <button class="ctl round" id="btn-help" title="Aide (H)" aria-label="Aide">?</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div id="viewport"></div>
+
+      <section class="panel side left" id="departures" aria-label="Tableau des départs">
+        <h2 class="panel-head">
+          <span>Départs</span><span class="head-note" id="dep-note"></span>
+          <button class="collapse" data-collapse="departures" aria-label="Replier le tableau des départs" title="Replier">‹</button>
+        </h2>
+        <div class="fids-head"><span>Vol</span><span>Porte</span><span>Départ</span><span>Statut</span><span class="r">Risque IA</span></div>
+        <ol class="fids" id="fids"></ol>
+      </section>
+      <button class="edge-tab left" data-expand="departures" aria-label="Ouvrir le tableau des départs">Départs</button>
+
+      <section class="panel side right" id="journal" aria-label="Journal des événements">
+        <h2 class="panel-head">
+          <span>Journal</span>
+          <label class="head-opt"><input type="checkbox" id="chk-all" /> tout</label>
+          <button class="collapse" data-collapse="journal" aria-label="Replier le journal" title="Replier">›</button>
+        </h2>
+        <ol class="log" id="log"></ol>
+        <div class="netview" id="netview" aria-label="Messages entre les nœuds"></div>
+      </section>
+      <button class="edge-tab right" data-expand="journal" aria-label="Ouvrir le journal">Journal</button>
+
+      <div class="hint" id="hint" hidden></div>
+      <div class="tooltip" id="tooltip" hidden></div>
+
+      <div class="bottom-stack">
+        <section class="inspector" id="inspector" hidden aria-live="polite"></section>
+        <nav class="dock" id="dock" aria-label="Outils"></nav>
+        <div class="popover" id="popover" hidden></div>
+      </div>
+
+      <section class="panel metrics" id="metrics" aria-label="Métriques"></section>
+
+      <div class="view-keys" aria-label="Vues caméra">
+        <button class="ctl" data-view="overview" title="Vue générale (1)">1</button>
+        <button class="ctl" data-view="stands" title="Postes (2)">2</button>
+        <button class="ctl" data-view="runway" title="Piste (3)">3</button>
+      </div>
+      <div class="fps" id="fps" hidden></div>
+      <div class="toast" id="toast" role="status"></div>
+
+      <div class="help" id="help" hidden></div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

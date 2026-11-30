@@ -38,9 +38,9 @@ Montrer au jury, sur un seul écran projeté, **ce que fait le système temps r�
 | Contrôles caméra | `three/addons/controls/OrbitControls.js` | (inclus) | Orbite, zoom, panoramique à la souris. |
 | Étiquettes | `three/addons/renderers/CSS2DRenderer.js` | (inclus) | Textes HTML nets au-dessus des avions, faciles à styliser. |
 | Langage | **TypeScript** | 7.0.2 | Typer le protocole (snapshot, événements) évite les erreurs de champs. |
-| Outillage | **Vite** | 8.4.0 | Serveur de dev instantané, build statique simple. |
+| Outillage | **Vite** | 8.3.8 | Serveur de dev instantané, build statique simple. |
 | Interface 2D | DOM + CSS natifs | — | Quelques panneaux seulement : pas besoin de React. Moins de dépendances à expliquer. |
-| Tests | **Vitest** | 5.1.2 | Tests des fonctions pures (conversion de repère, interpolation, couleurs). |
+| Tests | **Vitest** | 5.1.0 | Tests des fonctions pures (conversion de repère, interpolation, couleurs). |
 | Gateway (côté Python) | `websockets` | 17.4 | Serveur WebSocket asyncio, seule dépendance Python ajoutée au projet. |
 
 Pas de modèles 3D téléchargés : avions, véhicules et bâtiments sont **construits en code** à partir
@@ -239,14 +239,18 @@ Selon l'état de la rotation :
 
 Une petite boîte (cabine et plateau) par véhicule, avec une couleur par type et un marqueur :
 
-| Type | Couleur | Silhouette |
+Modèles détaillés construits en code, aux proportions réelles (`src/scene/vehicles.ts`) : roues,
+cabine vitrée, gyrophare orange, phares, feux arrière et feux de recul. Les pièces fixes de chaque
+véhicule sont fusionnées par matériau (`merge.ts`) pour limiter les appels de dessin.
+
+| Type | Livrée | Modèle et pièces animées |
 |---|---|---|
-| `fuel` | ambre `#EF9F27` | citerne (cylindre couché) |
-| `baggage` | bleu `#378ADD` | plateau et chariots |
-| `catering` | violet `#7F77DD` | caisson surélevé |
-| `cleaning` | sarcelle `#1D9E75` | fourgon |
-| `maintenance` | gris clair `#B4B2A9` | fourgon et gyrophare |
-| `tractor` | jaune `#FAC775` | tracteur bas |
+| `fuel` | citerne blanche, cabine rouge `#B8322A` | camion-citerne 3 essieux ; **tuyau** déroulé vers l'aile pendant l'avitaillement |
+| `baggage` | tracteur bleu `#2F6FA8` | tracteur à bagages et **3 chariots remorqués** chargés de valises, qui suivent l'attelage |
+| `catering` | caisson blanc, cabine verte `#3D7A4E` | camion à nacelle ; le caisson **monte sur ciseaux** jusqu'à la porte arrière |
+| `cleaning` | fourgon blanc, bande sarcelle `#2A8F86` | fourgon |
+| `maintenance` | fourgon blanc, bande orange `#D9642B` | fourgon avec échelle sur le toit |
+| `tractor` | gris ardoise `#4A5866` | tracteur de repoussage bas ; accroché au train avant pendant le repoussage |
 
 | État | Rendu |
 |---|---|
@@ -255,8 +259,14 @@ Une petite boîte (cabine et plateau) par véhicule, avec une couleur par type e
 | `WORKING` | Garé contre l'avion, petite barre de progression du job au-dessus. |
 | `BROKEN` | Gris, icône d'avertissement rouge, immobilisé. |
 
-Le moteur déplace les véhicules en ligne droite. Le front interpole simplement entre deux positions
-et oriente le véhicule dans le sens du mouvement.
+**Mouvement réaliste, sans glissement** : dans le simulateur factice, chaque véhicule est conduit
+(`src/mock/drive.ts`) le long d'un vrai réseau : route de tête de poste à double sens (circulation
+à droite), voies de service entre postes, dépôt. Le suivi de trajet a un rayon de braquage
+minimal, accélère, freine, ralentit dans les virages et **recule** pour se dégager de l'avion
+avant de repartir. Le snapshot transmet le cap réel (`heading`), si bien que le véhicule avance
+toujours dans son axe (un test vérifie qu'aucun déplacement n'a de composante latérale notable).
+Pour le backend Python, qui n'envoie pas encore de cap, le front garde un repli (cap déduit du
+déplacement).
 
 ### 6.4 Codes visuels du temps réel et de l'IA
 
@@ -275,46 +285,94 @@ L'étiquette (CSS2D) au-dessus de chaque avion affiche par exemple :
 
 ---
 
-## 7. L'interface 2D
+## 6 bis. Thème : couleurs de la vie réelle et moment de la journée
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────┐
-│ AI Smart Airport   T+01:12:40  ×30   Politique [FCFS|MARGIN|AI]   ● live  ⏸ ⟲      │ barre du haut
-├───────────────┬──────────────────────────────────────────────────┬───────────────┤
-│ Rotations     │                                                  │ Chronologie   │
-│ TU701  G15    │                                                  │ +00:05 A Retard│
-│ ▓▓▓▓░░ 0,87   │                  Vue 3D                          │  TU701 +25 min │
-│ marge −3 min  │                                                  │ +00:05 C risque│
-│ ■■■□□□□□□     │                                                  │  0,87 (0,02 ms)│
-│ TU702  G16    │                                                  │ +00:05 D ordre │
-│ ...           │                                                  │  FUEL2 → G15   │
-│               │                                                  │  9,7 ms        │
-├───────────────┴──────────────────────────────────────────────────┴───────────────┤
-│ À l'heure 3 · Ratés 1 · Retard total 3,1 min │ fuel 0/2 (file 1) · baggage 1/3 … │ bas
-└──────────────────────────────────────────────────────────────────────────────────┘
-   [Scénario ▸]  tiroir à droite : commandes du professeur       [Réseau ▸] vue A–E
-```
+**Principe : aucune couleur « décorative ».** La scène 3D reprend les couleurs réelles d'un
+aéroport. L'interface suit la palette **D « Nuit et vert balise »**, choisie parmi quatre propositions.
 
-- **Barre du haut** : horloge de simulation, facteur de temps, politique active (cliquable),
-  état de la connexion (`live`, `replay`, `déconnecté`), pause et remise à zéro.
-- **Rotations** (gauche) : une carte par vol, triée par risque décroissant, avec ses 9 jobs
-  en pastilles (gris en attente, ambre en attente de ressource, bleu en cours, vert fini, rouge en retard).
-  Un clic centre la caméra sur l'avion.
-- **Chronologie** (droite) : événements du bus avec l'heure de simulation, le nœud source et,
-  pour les décisions, la latence événement → décision. On peut filtrer par type.
-- **Bas** : métriques du moteur et jauges de ressources (`free / total`, longueur de file).
-- **Tiroir « Scénario »** : boutons prêts à l'emploi (« Retard TU701 +25 min »,
-  « G12 indisponible », « Alerte sécurité G15 », « Panne FUEL1 », « Doubler les événements »)
-  et formulaire libre (rotation, minutes…). Chaque bouton envoie une commande `inject` et affiche
-  l'`ack`.
-- **Vue « Réseau »** : schéma 2D (SVG) des nœuds A–E et G. Chaque message reçu en `event` est
-  une petite pastille qui glisse de la source à la destination. Sous chaque lien : nombre de
-  messages par seconde et latence moyenne. C'est la vue qui rend la distribution visible.
+| Élément | Référence réelle | Couleur |
+|---|---|---|
+| Panneaux, barre du haut, dock, fiches | Console de tour de contrôle, vert-noir | `#141A17` à `#1D2420`, texte `#E6EDE8` |
+| Accent (bouton actif, sélection, liens) | Feux verts d'axe de taxiway | `#3FBF87`, texte sur accent `#0B1A12` |
+| Rouge et ambre | Uniquement des données : risque IA, alerte, hors délai | `#E5605A`, `#E3A04A` |
+| Marquages au sol | Peinture de piste (blanc), de voie et de poste (jaune), limite de sécurité (rouge) | `#E8E7E1`, `#D9AD2A`, `#B3261E` |
+| Sol | Herbe sèche, béton en dalles, enrobé | `#6D7848`, `#AAA79E`, `#3A3B3D` |
+| Terminal | Mur-rideau en verre teinté vert-gris, meneaux aluminium | `#5F8277` à 34 % d'opacité |
+| Balisage la nuit | Bord de piste (blanc chaud), seuil (vert), extrémité (rouge), bords de voie (bleu), sodium | — |
 
-Thème sombre par défaut (projection) et thème clair disponible, avec des couleurs définies par
-variables CSS.
+Pas de bleu ni de blanc dans l'interface, aucun bouton rouge ou jaune. Les panneaux restent sombres
+toute la journée et varient légèrement de teinte avec le moment (`data-phase`).
+
+**Polices : B612 et B612 Mono.** Conçues par Intactile et l'ENAC pour les écrans de cockpit
+Airbus, pour rester lisibles dans les conditions d'un poste de pilotage ; libres (Google Fonts).
+Elles n'existent qu'en deux graisses (400 et 700). Les heures (`hh:mm`) utilisent B612 avec
+chiffres à largeur fixe (`tabular-nums`), car le deux-points de la version mono laisse de grands
+blancs. Les numéros de porte peints au sol et sur la façade sont dessinés en B612 une fois la
+police chargée (`document.fonts.load`).
+
+### Ambiance selon l'heure (`src/daylight.ts`)
+
+L'heure vient de l'horloge simulée (`clock_origin_s + t`). Quatre ambiances de référence, relevées
+sur des photos de ciel réelles, sont interpolées en continu ; le sélecteur « Ciel » permet aussi de
+forcer un moment pendant la démo.
+
+| Moment | Heures | Soleil | Ciel (zénith → horizon) | Balisage | Panneaux 2D |
+|---|---|---|---|---|---|
+| Aube | 5 h – 8 h | bas à l'est, orangé `#FFB47C` | `#4F7099` → pêche `#E8B38D` | 35 % | vert-noir chaud |
+| Midi | 8 h – 17 h 30 | haut au sud, blanc `#FFF4E3` | `#3F78BD` → `#BCD3E6` | éteint | vert-noir |
+| Crépuscule | 17 h 30 – 20 h | bas à l'ouest, `#FF8D4D` | `#23395B` → orange `#D9834F` | 65 % | vert-noir plus sombre |
+| Nuit | 20 h – 5 h | lune bleutée `#A9BDDB` | `#05080F` → `#172030`, étoiles | 100 % | presque noir |
+
+Ce qui change avec l'heure : direction, couleur et intensité du soleil (ombres portées), lumière
+d'ambiance, couleur du brouillard, vitres du terminal et de la tour éclairées, lampes des mâts,
+feux de piste et de voies, feux de navigation et phares. Les panneaux HTML suivent par
+`<html data-phase="dawn|noon|dusk|night">` et des variables CSS.
 
 ---
+
+## 7. L'interface 2D (version « jeu »)
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────┐
+│ ✈ Smart Airport      10:24:05 │ ❚❚ ×1 ×10 ×60 ×300 │ FCFS MARGIN AI │ ☀ Auto ▾      ? │
+├──────────────┬────────────────────────────────────────────────────┬────────────────┤
+│ Départs   ‹  │                                                    │ Journal     ›  │
+│ TU701 G12 …  │                    Vue 3D                          │ 10:05 A→B …    │
+│ ▬▬▬ 87 %     │          (survol = infobulle, clic = fiche)        │ (clic = aller  │
+│ ■■■□□□□□□    │                                                    │  à l'objet)    │
+│ …            │   ┌──────────── fiche de l'objet ────────────┐     │ ─ vue réseau ─ │
+│              │   └──────────────────────────────────────────┘     │  G A E B C D   │
+│              │   [Sélection | Retarder Fermer Alerte Panne Maint. | Scénario]      │
+├──────────────┴────────────────────────────────────────────────────┴────────────────┤
+│ Personnes 206 · À l'heure 3 · Ratés 1 · Retard 3,1 min · Décision 0,05 ms │ jauges  │
+└────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+- **Panneaux repliables** : « Départs » et « Journal » se replient (bouton ‹ / ›) et laissent un
+  onglet sur le bord de l'écran ; l'état est mémorisé dans le navigateur. Sous 1000 px de large,
+  ils sont repliés par défaut.
+- **Survol** : un anneau clair sous l'objet et une infobulle (nom, état, risque).
+- **Clic** : un anneau bleu et la **fiche** de l'objet, mise à jour en direct :
+  - *avion* : vol, modèle, porte, départ prévu, risque IA, marge, retard, les 9 opérations au sol
+    avec leur véhicule (lien cliquable) et leur avancement ; actions *Suivre*, *Alerte maintenance*,
+    *Alerte sécurité* ;
+  - *véhicule* : identifiant, type, état (« En route vers G15 pour TU701 », « Recule, se dégage de
+    l'avion »…), vitesse, mission, temps d'arrivée, nombre de services, avion servi et **vols qui
+    attendent ce type de véhicule** (la file que le dispatcher ordonne) ; actions *Suivre*,
+    *Déclarer une panne* ;
+  - *porte* : état (libre, occupée, fermée, arrêt sécurité), avion, prochain vol, véhicules
+    affectés ; actions *Fermer 20 min*, *Alerte sécurité*.
+- **Suivre** attache la caméra à l'objet (on peut toujours tourner autour).
+- **Dock d'outils** (touches V R F A P M T) : on choisit un outil puis on clique la cible dans la
+  scène, comme dans un jeu de gestion. Un bandeau indique quoi faire, *Échap* annule, le curseur
+  devient une croix et seules les cibles valides réagissent au survol. *Retarder* ouvre la liste
+  des vols attendus avec +10 / +20 / +30 min. *Scénario* lance le scénario TU701 du sujet.
+- **Journal** : chaque ligne qui concerne un vol, un véhicule ou une porte est cliquable.
+- **Barre du haut** en trois zones : marque à gauche, commandes **centrées** (horloge, pause et
+  vitesse, politique, menu ☀ du ciel), aide à droite. Le menu du ciel remplace les cinq boutons.
+- **Aide** (touche H, ou ?) : un manuel en 13 chapitres illustrés par des captures de
+  l'application (`public/help/`), avec navigation Précédent / Suivant et flèches du clavier.
+  Affiché à la première visite.
 
 ## 8. Temps, animation et performances
 
@@ -384,3 +442,81 @@ et l'interface l'indique.
 - Pas de photo-réalisme ni de modèles 3D externes.
 - Pas d'authentification : le front et la gateway tournent en local (`127.0.0.1`).
 - Le front n'implémente aucune règle d'ordonnancement : il affiche celles du backend.
+
+---
+
+## 13. État de l'implémentation (données factices)
+
+Le front tourne aujourd'hui sur un **simulateur factice** écrit en TypeScript (`src/mock/sim.ts`).
+Il reprend les règles du moteur Python (jobs et dépendances, pools de véhicules, FCFS / MARGIN / AI,
+marge sur le chemin critique, régression logistique de `ai/model.json`) et émet exactement les
+messages `hello` / `snapshot` / `event` / `ack` de la gateway. Pour passer au vrai backend, il
+suffira d'ouvrir `?live=ws://127.0.0.1:8765` : `LiveSource` remplace `MockSource`.
+
+```bash
+cd frontend
+npm install
+npm run dev          # http://127.0.0.1:5173
+npm test             # Vitest
+npm run build
+```
+
+Fichiers ajoutés par rapport à l'arborescence du §3.1 : `src/mock/sim.ts` (simulateur factice), `src/daylight.ts` (ambiances), `src/scene/traffic.ts` (avions et véhicules animés, halos, étiquettes), `src/ui/format.ts`, `src/ui/panels.ts` et `src/ui/scenario.ts` (panneaux regroupés).
+
+Écarts avec le protocole des §4, à reporter dans la gateway (tâche G2) :
+
+| Ajout | Pourquoi |
+|---|---|
+| `hello.clock_origin_s` | Heure réelle de `t = 0` : pilote l'horloge et l'ambiance jour / nuit. |
+| `rotation.flight` | Numéro de vol affiché (les rotations apparaissent en continu, `hello.labels` ne suffit pas). |
+| `aircraft.model`, `aircraft.z` | Taille de l'avion ; altitude pendant l'approche et le décollage (0 si absent). |
+| `stand.hold_until` | Durée de l'arrêt sécurité, pour l'effet 3D. |
+| Commande `{"kind": "scenario", "name": "tu701"}` | Le scénario du sujet en un clic. |
+| Cap au poste = **270°** (nez vers le terminal) | Le moteur met 90° (nez vers les pistes). Le front et le mock utilisent 270° pour que les passerelles se branchent sur la porte avant gauche ; à aligner dans `common/config.py`. |
+| Événement `FLIGHT_APPROACH` | Mock seulement, pour le journal. |
+
+Vitesses proposées : ×1, ×10 (défaut du mock), ×60, ×300. À ×300, une journée complète passe en
+moins de 5 minutes, ce qui permet de montrer l'aube, le midi, le crépuscule et la nuit en continu.
+
+---
+
+## 14. Itération 2 : aéroport agrandi, véhicules détaillés, personnes, interface « jeu »
+
+| Demande | Réalisation |
+|---|---|
+| Aéroport plus grand | 10 portes (G10–G19), piste de 1,5 km, taxiway parallèle avec 4 liaisons, sortie rapide, voie avions sur l'aire, route de service à double sens, dépôt latéral et hangar de maintenance, côté ville (dépose minute, parking de ~940 voitures). 19 véhicules. Toute la géométrie dérive du layout (`src/geometry.ts`). |
+| Panneaux repliables | Départs et Journal se replient comme le scénario, avec onglets de bord. |
+| Véhicules réalistes et interactifs | Modèles détaillés + pièces animées (§6.3) ; survol, sélection, fiche complète, suivi caméra. |
+| Mouvement réaliste | Conduite avec rayon de braquage, freinage, marche arrière ; chariots remorqués ; avions sur les taxiways avec attente au point d'arrêt si la piste est occupée. |
+| Des personnes | Équipes au sol en gilet haute visibilité autour de chaque avion (effectif = 2 + jobs en cours), placeur avec bâtons quand un avion entre au poste, passagers avec valises entre parking et portes, voitures en dépose minute (`src/scene/people.ts`, InstancedMesh). |
+| Palette sans rouge ni jaune | Console ardoise + accent bleu (§6 bis). |
+| Plus interactif et intuitif | Dock d'outils façon jeu, infobulles, fiches, liens cliquables partout, aide au premier lancement. |
+
+Champs ajoutés au snapshot (mock) : `vehicle.heading`, `speed`, `job`, `served`, `reversing` ;
+`rotation.model` ; `job.requested_at` ; `stand.available_at`. Ils sont optionnels côté front.
+
+---
+
+## 15. Itération 3
+
+| Demande | Réalisation |
+|---|---|
+| Le bouton Panne ne marchait pas | La fiche était reconstruite 4 fois par seconde (`innerHTML`) : pour un véhicule en mouvement, le bouton changeait entre l'appui et le relâchement de la souris, et le clic était perdu. La fiche a maintenant trois zones mises à jour séparément ; les boutons ne sont reconstruits que s'ils changent. Vérifié par un vrai clic, ainsi que l'outil *Panne* du dock. |
+| Couleurs bleu / blanc | Palette D « Nuit et vert balise » (§6 bis). |
+| Barre du haut chargée | Trois zones, commandes centrées, menu ☀ pour le ciel, plus de « Données factices » (la puce n'apparaît qu'en mode direct, pour l'état de connexion). |
+| Aide | Manuel illustré (`src/ui/help.ts`). Les captures 3D sont produites par la page elle-même via un point d'entrée de développement (`/__shot`, plugin Vite, absent du build) ; les captures d'interface sont recadrées depuis des captures d'écran. |
+| Onglets Journal / Départs | Même orientation de texte et même hauteur des deux côtés. |
+| Vitres | Terminal en mur-rideau transparent : meneaux et traverses, deux niveaux, poteaux, banques d'enregistrement, commerces, salles d'embarquement avec sièges, plafonniers allumés la nuit, ~150 passagers à l'intérieur. Bandeau vitré éclairé sur les passerelles. |
+
+## 16. Itération 4 : police
+
+Barlow Semi Condensed et IBM Plex Mono remplacées par **B612 / B612 Mono**, les polices des écrans
+de cockpit Airbus (§6 bis). Les captures d'interface du manuel (`public/help/`) ont été refaites
+avec la nouvelle police.
+
+## 17. Itération 5 : interface masquable
+
+Touche **U** : masque toute l'interface (barre du haut, panneaux et onglets, dock, fiche, indicateurs,
+boutons de vue, étiquettes des avions, halos de risque et anneaux de sélection). La scène 3D occupe
+alors tout l'écran ; seules les notifications restent visibles. **U** de nouveau réaffiche tout.
+Utile pour la démonstration ou pour faire des captures. Documenté dans l'aide (chapitres 2 et 13).
