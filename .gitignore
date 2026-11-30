@@ -1,0 +1,42 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# --- Front (Vite / Node) ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Enregistrements de la gateway (on ne garde que le replay de démo) ---
+runs/
+frontend/public/replays/*
+!frontend/public/replays/demo.jsonl
+
+# --- Secrets et config locale ---
+.env
+.env.*
+
+# --- Éditeurs et systèmes ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.directory

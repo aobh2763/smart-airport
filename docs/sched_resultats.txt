@@ -1,0 +1,174 @@
+##############################################################################
+# (a) RM rate, EDF réussit : T1(C=20,T=50), T2(C=40,T=70)
+##############################################################################
+  tâche   C    T    D   type
+  T1      20   50   50   périodique (offset 0)
+  T2      40   70   70   périodique (offset 0)
+  U = 0.9714   densité = 0.9714   borne RM n=2 : 0.8284   H = 350 ms
+
+=== RM ===
+  RTA : T1: R=20, T2: R=80 > D
+RM  [0..350) ms, 1 caractère = 10 ms
+    0         100       200       300  
+T1 |##...##...##...##...##...##...##...|
+    ^   v^   v^   v^   v^   v^   v^   v
+T2 |..###..###..###..###..###..###..##.|
+    ^     X^     v^     v^     v^     v
+  Simulation sur 350 ms : charge CPU 97.1%, deadlines manquées = 1
+  1re deadline manquée : T2#0 (arrivée 0, échéance 70)
+  tâche  jobs ratés  R_max  R_moy   D
+  T1        7       0      20   20.0   50
+  T2        5       1      80   68.0   70
+
+=== DM ===
+  RTA : T1: R=20, T2: R=80 > D
+DM  [0..350) ms, 1 caractère = 10 ms
+    0         100       200       300  
+T1 |##...##...##...##...##...##...##...|
+    ^   v^   v^   v^   v^   v^   v^   v
+T2 |..###..###..###..###..###..###..##.|
+    ^     X^     v^     v^     v^     v
+  Simulation sur 350 ms : charge CPU 97.1%, deadlines manquées = 1
+  1re deadline manquée : T2#0 (arrivée 0, échéance 70)
+  tâche  jobs ratés  R_max  R_moy   D
+  T1        7       0      20   20.0   50
+  T2        5       1      80   68.0   70
+
+=== EDF ===
+  Test EDF : faisable (U=0.971 <= 1 (D>=T))
+EDF  [0..350) ms, 1 caractère = 10 ms
+    0         100       200       300  
+T1 |##....##....##.##...##....##....##.|
+    ^   v^   v^   v^   v^   v^   v^   v
+T2 |..####..####..#..###..####..####...|
+    ^     v^     v^     v^     v^     v
+  Simulation sur 350 ms : charge CPU 97.1%, deadlines manquées = 0
+  tâche  jobs ratés  R_max  R_moy   D
+  T1        7       0      40   28.6   50
+  T2        5       0      60   52.0   70
+
+##############################################################################
+# (b) D<T : alerte sécurité (C=10, T=200, D=50) -> DM diffère de RM
+##############################################################################
+  tâche   C    T    D   type
+  ALERTE  10  200   50   sporadique [0, 300, 600]
+  ACQ     45  100  100   périodique (offset 0)
+  SUIVI   60  500  500   périodique (offset 0)
+  U = 0.6200   densité = 0.7700   borne RM n=3 : 0.7798   H = 1000 ms
+
+=== RM ===
+  RTA : ACQ: R=45, ALERTE: R=55 > D, SUIVI: R=160
+RM  [0..400) ms, 1 caractère = 5 ms
+        0         50        100       150       200       250       300       350       
+ALERTE |.........##..........................................................##.........|
+        ^        X                                                  ^        X          
+ACQ    |#########...........#########...........#########...........#########...........|
+        ^                  v^                  v^                  v^                  v
+SUIVI  |...........#########.........###................................................|
+        ^                                                                               
+  Simulation sur 1000 ms : charge CPU 60.0%, deadlines manquées = 3
+  1re deadline manquée : ALERTE#0 (arrivée 0, échéance 50)
+  tâche  jobs ratés  R_max  R_moy   D
+  ALERTE    3       3      55   55.0   50
+  ACQ      10       0      45   45.0  100
+  SUIVI     2       0     160  160.0  500
+
+=== DM ===
+  RTA : ALERTE: R=10, ACQ: R=55, SUIVI: R=160
+DM  [0..400) ms, 1 caractère = 5 ms
+        0         50        100       150       200       250       300       350       
+ALERTE |##..........................................................##..................|
+        ^        v                                                  ^        v          
+ACQ    |..#########.........#########...........#########.............#########.........|
+        ^                  v^                  v^                  v^                  v
+SUIVI  |...........#########.........###................................................|
+        ^                                                                               
+  Simulation sur 1000 ms : charge CPU 60.0%, deadlines manquées = 0
+  tâche  jobs ratés  R_max  R_moy   D
+  ALERTE    3       0      10   10.0   50
+  ACQ      10       0      55   48.0  100
+  SUIVI     2       0     160  160.0  500
+
+=== EDF ===
+  Test EDF : faisable (dbf(t) <= t pour toutes les échéances <= 1000)
+EDF  [0..400) ms, 1 caractère = 5 ms
+        0         50        100       150       200       250       300       350       
+ALERTE |##..........................................................##..................|
+        ^        v                                                  ^        v          
+ACQ    |..#########.........#########...........#########.............#########.........|
+        ^                  v^                  v^                  v^                  v
+SUIVI  |...........#########.........###................................................|
+        ^                                                                               
+  Simulation sur 1000 ms : charge CPU 60.0%, deadlines manquées = 0
+  tâche  jobs ratés  R_max  R_moy   D
+  ALERTE    3       0      10   10.0   50
+  ACQ      10       0      55   48.0  100
+  SUIVI     2       0     160  160.0  500
+
+##############################################################################
+# (c) Montée en charge : seuil de rupture de chaque politique
+##############################################################################
+--- Montée en charge (c1 : D=T, T=50/70/110) : tous les C multipliés par un même facteur, T et D fixes ---
+  tâche   C    T    D   type
+  T1      20   50   50   périodique (offset 0)
+  T2      25   70   70   périodique (offset 0)
+  T3      28  110  110   périodique (offset 0)
+  U = 1.0117   densité = 1.0117   borne RM n=3 : 0.7798   H = 3850 ms
+
+  Nombre de deadlines manquées sur l'hyperpériode (extrait, pas de ~0.05) :
+  U réel |  RM   DM  EDF
+  0.403  |   0    0    0
+  0.455  |   0    0    0
+  0.513  |   0    0    0
+  0.566  |   0    0    0
+  0.623  |   0    0    0
+  0.676  |   0    0    0
+  0.739  |   0    0    0
+  0.791  |   0    0    0
+  0.849  |   0    0    0
+  0.902  |   4    4    0
+  0.959  |  10   10    0
+  1.012  |  35   35   69
+  1.064  |  35   35  151
+  1.122  |  35   35  160
+
+  RM : dernier U sans échec = 0.858, première rupture à U = 0.873
+  DM : dernier U sans échec = 0.858, première rupture à U = 0.873
+  EDF: dernier U sans échec = 0.988, première rupture à U = 1.012
+  (borne RM Liu-Layland n=3 : 0.7798 ; EDF théorique : 1.0000 si D=T. Seuil = 1re rupture rencontrée en montant U.)
+
+--- Montée en charge (c2 : jeu (b), D<T) : tous les C multipliés par un même facteur, T et D fixes ---
+  tâche   C    T    D   type
+  ALERTE  10  200   50   sporadique [0, 300, 600]
+  ACQ     45  100  100   périodique (offset 0)
+  SUIVI   60  500  500   périodique (offset 0)
+  U = 0.6200   densité = 0.7700   borne RM n=3 : 0.7798   H = 1000 ms
+
+  Nombre de deadlines manquées sur l'hyperpériode (extrait, pas de ~0.05) :
+  U réel |  RM   DM  EDF
+  0.398  |   0    0    0
+  0.453  |   0    0    0
+  0.508  |   0    0    0
+  0.563  |   0    0    0
+  0.620  |   3    0    0
+  0.675  |   3    0    0
+  0.730  |   3    0    0
+  0.785  |   3    0    0
+  0.837  |   3    0    0
+  0.892  |   3    0    0
+  0.947  |   3    0    0
+  1.004  |   3    0    0
+  1.059  |   5    2    2
+  1.114  |   5    2    5
+
+  RM : dernier U sans échec = 0.565, première rupture à U = 0.577
+  DM : dernier U sans échec = 1.016, première rupture à U = 1.018
+  EDF: dernier U sans échec = 1.016, première rupture à U = 1.018
+  (borne RM Liu-Layland n=3 : 0.7798 ; EDF théorique : 1.0000 si D=T. Seuil = 1re rupture rencontrée en montant U.)
+
+[plot] docs/img/gantt_a_rm.png
+[plot] docs/img/gantt_a_dm.png
+[plot] docs/img/gantt_a_edf.png
+[plot] docs/img/gantt_b_rm.png
+[plot] docs/img/gantt_b_dm.png
+[plot] docs/img/gantt_b_edf.png

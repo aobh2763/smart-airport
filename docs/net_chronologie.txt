@@ -1,0 +1,70 @@
+== Chronologie (t=0 : départ du scénario) ==
++    502.0 ms  A->B  FLIGHT_DELAY       {"rotation":"R3","delay_min":25}
++    504.4 ms  B->C  PREDICT_REQUEST    {"rotation":"R3"}
++    507.3 ms  C->D  RISK_UPDATED       {"rotation":"R3","risk":0.992,"infer_ms":0.0366,"model":"logistic-r...
++    507.5 ms  C->B  RISK_UPDATED       {"rotation":"R3","risk":0.992,"infer_ms":0.0366,"model":"logistic-r...
++    509.8 ms  D      DÉCISION RERANK             (origine FLIGHT_DELAY, événement->décision 9.7 ms, file 0.0 ms, prio 1)
++    511.6 ms  D->E  DISPATCH_ORDER     {"action":"PRIORITIZE"}
++    511.8 ms  D->B  DISPATCH_DECISION  {"decision":"RERANK"}
++    512.0 ms  D->A  DISPATCH_DECISION  {"decision":"RERANK"}
++   1000.3 ms  A->E  VEHICLE_BREAKDOWN  {"vehicle":"FUEL1"}
++   1002.3 ms  E->D  VEHICLE_BREAKDOWN  {"vehicle":"FUEL1"}
++   1002.4 ms  E->B  VEHICLE_BREAKDOWN  {"vehicle":"FUEL1"}
++   1005.0 ms  D      DÉCISION REASSIGN_VEHICLE   (origine VEHICLE_BREAKDOWN, événement->décision 4.9 ms, file 0.1 ms, prio 1)
++   1005.1 ms  D->E  DISPATCH_ORDER     {"action":"REPLACE_VEHICLE","broken":"FUEL1","spare":"FUEL2"}
++   1005.2 ms  D->B  DISPATCH_DECISION  {"decision":"REASSIGN_VEHICLE"}
++   1005.2 ms  D->A  DISPATCH_DECISION  {"decision":"REASSIGN_VEHICLE"}
++   1500.3 ms  A->B  STAND_UNAVAILABLE  {"stand":"S4","duration_min":30}
++   1500.9 ms  A->D  STAND_UNAVAILABLE  {"stand":"S4","duration_min":30}
++   1504.0 ms  D      DÉCISION MOVE_ROTATION      (origine STAND_UNAVAILABLE, événement->décision 3.9 ms, file 0.1 ms, prio 1)
++   1504.3 ms  D->E  DISPATCH_ORDER     {"action":"MOVE_STAND","from":"S4","to":"S6"}
++   1504.5 ms  D->B  DISPATCH_DECISION  {"decision":"MOVE_ROTATION"}
++   1504.6 ms  D->A  DISPATCH_DECISION  {"decision":"MOVE_ROTATION"}
++   2000.2 ms  A->B  MAINTENANCE_ALERT  {"rotation":"R5","severity":2}
++   2000.4 ms  B->C  PREDICT_REQUEST    {"rotation":"R5"}
++   2000.5 ms  C->D  RISK_UPDATED       {"rotation":"R5","risk":0.637,"infer_ms":0.0149,"model":"logistic-r...
++   2000.6 ms  C->B  RISK_UPDATED       {"rotation":"R5","risk":0.637,"infer_ms":0.0149,"model":"logistic-r...
++   2002.8 ms  D      DÉCISION RERANK             (origine MAINTENANCE_ALERT, événement->décision 2.7 ms, file 0.0 ms, prio 1)
++   2002.9 ms  D->E  DISPATCH_ORDER     {"action":"PRIORITIZE"}
++   2003.0 ms  D->B  DISPATCH_DECISION  {"decision":"RERANK"}
++   2003.1 ms  D->A  DISPATCH_DECISION  {"decision":"RERANK"}
++   3000.8 ms  B->D  RESOURCE_REQUEST   x40 de +3000.8 à +3033.4 ms
++   3005.1 ms  D->E  DISPATCH_ORDER     [SERVE] x40 de +3005.1 à +3105.3 ms
++   3005.3 ms  D->B  RESOURCE_GRANTED   x40 de +3005.3 à +3105.4 ms
++   3005.4 ms  D->B  DISPATCH_DECISION  [GRANT] x40 de +3005.4 à +3105.5 ms
++   3005.5 ms  D->A  DISPATCH_DECISION  [GRANT] x40 de +3005.5 à +3105.5 ms
++   3006.1 ms  E->B  JOB_STARTED        x40 de +3006.1 à +3109.9 ms
++   3016.6 ms  E->B  JOB_COMPLETED      x40 de +3016.6 à +3120.1 ms
++   3020.2 ms  A->D  SAFETY_ALERT       {"zone":"S2","kind":"fuel_spill"}
++   3020.3 ms  A->E  SAFETY_ALERT       {"zone":"S2","kind":"fuel_spill"}
++   3022.6 ms  D      DÉCISION STOP_ZONE          (origine SAFETY_ALERT, événement->décision 2.5 ms, file 1.2 ms, prio 0)
++   3022.7 ms  D->E  DISPATCH_ORDER     {"action":"STOP_ZONE","zone":"S2"}
++   3022.8 ms  D->B  DISPATCH_DECISION  {"decision":"STOP_ZONE"}
++   3023.2 ms  D->A  DISPATCH_DECISION  {"decision":"STOP_ZONE"}
+
+== Latences ==
+Temps événement -> décision de D (ms), par type d'événement d'origine :
+  FLIGHT_DELAY       n=  1  moy=    9.7  médiane=    9.7  p95=    9.7  max=    9.7 ms
+  MAINTENANCE_ALERT  n=  1  moy=    2.7  médiane=    2.7  p95=    2.7  max=    2.7 ms
+  RESOURCE_REQUEST   n= 40  moy=   38.7  médiane=   39.4  p95=   70.2  max=   71.8 ms
+  SAFETY_ALERT       n=  1  moy=    2.5  médiane=    2.5  p95=    2.5  max=    2.5 ms
+  STAND_UNAVAILABLE  n=  1  moy=    3.9  médiane=    3.9  p95=    3.9  max=    3.9 ms
+  VEHICLE_BREAKDOWN  n=  1  moy=    4.9  médiane=    4.9  p95=    4.9  max=    4.9 ms
+
+Temps événement -> ordre reçu par E (ms) :
+  FLIGHT_DELAY       n=  1  moy=   11.8  médiane=   11.8  p95=   11.8  max=   11.8 ms
+  MAINTENANCE_ALERT  n=  1  moy=    2.9  médiane=    2.9  p95=    2.9  max=    2.9 ms
+  RESOURCE_REQUEST   n= 40  moy=   39.1  médiane=   39.7  p95=   70.6  max=   72.1 ms
+  SAFETY_ALERT       n=  1  moy=    2.8  médiane=    2.8  p95=    2.8  max=    2.8 ms
+  STAND_UNAVAILABLE  n=  1  moy=    4.4  médiane=    4.4  p95=    4.4  max=    4.4 ms
+  VEHICLE_BREAKDOWN  n=  1  moy=    5.2  médiane=    5.2  p95=    5.2  max=    5.2 ms
+
+Priorité sécurité : SAFETY_ALERT décidée en 2.5 ms (file 1.2 ms) pendant une rafale dont la file monte jusqu'à 29 demandes ; la dernière demande de la rafale est décidée en 71.8 ms.
+  33 demandes de la rafale ont été décidées APRÈS l'alerte (l'alerte les a doublées).
+
+Compteurs par nœud (envoyés / reçus / lignes invalides / reconnexions / échecs) :
+  B:   42 /  171 / 0 / 0 / 0
+  D:  175 /   45 / 0 / 0 / 0
+  A:    7 /   45 / 0 / 0 / 0
+  C:    4 /    2 / 0 / 0 / 0
+  E:   82 /   47 / 0 / 0 / 0

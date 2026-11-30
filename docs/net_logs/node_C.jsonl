@@ -1,0 +1,9 @@
+{"ts":1796024498.7752056,"node":"C","kind":"model_loaded","model":"logistic-regression (ai/model.json)"}
+{"ts":1796024498.7755125,"node":"C","kind":"ready","t0":1796024500.2342777}
+{"ts":1796024500.7390919,"node":"C","kind":"recv","id":2000001,"type":"PREDICT_REQUEST","peer":"B"}
+{"ts":1796024500.7415853,"node":"C","kind":"send","id":3000001,"type":"RISK_UPDATED","dst":"D","data":{"rotation":"R3","risk":0.992,"infer_ms":0.0366,"model":"logistic-regression (ai/model.json)","origin":{"id":1000001,"type":"FLIGHT_DELAY","ts":1796024500.7343714}}}
+{"ts":1796024500.7417684,"node":"C","kind":"send","id":3000001,"type":"RISK_UPDATED","dst":"B","data":{"rotation":"R3","risk":0.992,"infer_ms":0.0366,"model":"logistic-regression (ai/model.json)","origin":{"id":1000001,"type":"FLIGHT_DELAY","ts":1796024500.7343714}}}
+{"ts":1796024502.2346814,"node":"C","kind":"recv","id":2000002,"type":"PREDICT_REQUEST","peer":"B"}
+{"ts":1796024502.2347922,"node":"C","kind":"send","id":3000002,"type":"RISK_UPDATED","dst":"D","data":{"rotation":"R5","risk":0.637,"infer_ms":0.0149,"model":"logistic-regression (ai/model.json)","origin":{"id":1000004,"type":"MAINTENANCE_ALERT","ts":1796024502.2343686}}}
+{"ts":1796024502.2348304,"node":"C","kind":"send","id":3000002,"type":"RISK_UPDATED","dst":"B","data":{"rotation":"R5","risk":0.637,"infer_ms":0.0149,"model":"logistic-regression (ai/model.json)","origin":{"id":1000004,"type":"MAINTENANCE_ALERT","ts":1796024502.2343686}}}
+{"ts":1796024505.2450666,"node":"C","kind":"stopped","sent":4,"received":2,"bad":0,"reconnects":0,"failures":0}

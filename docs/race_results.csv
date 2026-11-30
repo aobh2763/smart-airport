@@ -1,0 +1,5 @@
+variante,essais,doubles_attributions,pourcentage,duree_s
+"SANS protection, sans sleep",10000,0,0.0,2.3766535369999993
+"SANS protection, avec sleep",10000,9997,99.97,6.133269203999998
+AVEC Lock,10000,0,0.0,6.521266337
+AVEC Semaphore(1),10000,0,0.0,6.421053732999994
