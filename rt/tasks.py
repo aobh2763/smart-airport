@@ -22,7 +22,7 @@ import math
 import random
 import threading
 from dataclasses import dataclass
-from typing import Callable, List, Optional
+from typing import Callable, Dict, List, Optional
 
 
 class SharedState:
@@ -152,21 +152,25 @@ class TaskSpec:
     min_gap_ms: float = 0.0         # apériodique : écart minimal entre arrivées
 
 
+WORKS: Dict[str, Callable[[SharedState], None]] = {
+    "alerte": work_alerte, "acquisition": work_acquisition, "reservation": work_reservation,
+    "inference": work_inference, "suivi": work_suivi,
+    "retrain_python": work_retrain_python, "retrain_c": work_retrain_with_c_call,
+}
+
+
 def default_specs(retrain: str = "none") -> List[TaskSpec]:
-    """retrain : 'none' | 'python' | 'c' (voir work_retrain_*)."""
-    specs = [
-        TaskSpec("ALERTE", "sporadic", 200, 50, work_alerte, mean_extra_ms=300),
-        TaskSpec("ACQ", "periodic", 100, 100, work_acquisition),
-        TaskSpec("RESA", "sporadic", 100, 100, work_reservation, mean_extra_ms=60),
-        TaskSpec("INFER", "sporadic", 200, 200, work_inference, mean_extra_ms=100),
-        TaskSpec("SUIVI", "periodic", 500, 500, work_suivi),
-    ]
-    if retrain == "python":
-        specs.append(TaskSpec("RETRAIN", "aperiodic", None, None, work_retrain_python,
-                              mean_extra_ms=1200, min_gap_ms=800))
-    elif retrain == "c":
-        specs.append(TaskSpec("RETRAIN", "aperiodic", None, None, work_retrain_with_c_call,
-                              mean_extra_ms=1200, min_gap_ms=800))
+    """Paramètres des tâches lus dans data/rt_tasks.json (runtime_tasks).
+    retrain : 'none' | 'python' | 'c' (voir work_retrain_*)."""
+    from common import data
+    rt = data.load("rt_tasks")["runtime_tasks"]
+    specs = [TaskSpec(t["name"], t["kind"], t.get("T_ms"), t.get("D_ms"), WORKS[t["work"]],
+                      mean_extra_ms=float(t.get("mean_extra_ms", 0.0)), min_gap_ms=float(t.get("min_gap_ms", 0.0)))
+             for t in rt["tasks"]]
+    if retrain in ("python", "c"):
+        r = rt["retrain"]
+        specs.append(TaskSpec(r["name"], r["kind"], r.get("T_ms"), r.get("D_ms"), WORKS[f"retrain_{retrain}"],
+                              mean_extra_ms=float(r.get("mean_extra_ms", 0.0)), min_gap_ms=float(r.get("min_gap_ms", 0.0))))
     elif retrain != "none":
         raise ValueError(retrain)
     return specs

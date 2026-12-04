@@ -1,0 +1,58 @@
+{
+  "$comment": "Paramètres système : temps, dispatcher/IA, réseau, contraintes temps réel de l'architecture distribuée.",
+  "time": {
+    "time_scale": 30.0,
+    "default_step_s": 1.0
+  },
+  "dispatcher": {
+    "default_policy": "FCFS",
+    "policies": ["FCFS", "MARGIN", "AI"],
+    "risk_timeout_s": 0.2,
+    "ai_weight_risk": 0.5,
+    "ai_weight_margin": 0.5,
+    "margin_norm_s": 3600.0,
+    "risk_max_age_s": 5.0,
+    "gate_workers": 2
+  },
+  "network": {
+    "host": "127.0.0.1",
+    "nodes": {
+      "A": {"port": 9001, "role": "Vols : événements opérationnels, scénarios"},
+      "B": {"port": 9002, "role": "Suivi des rotations et des passagers"},
+      "C": {"port": 9003, "role": "IA : inférence du risque (Edge)"},
+      "D": {"port": 9004, "role": "Décision : dispatcher, portes, sécurité"},
+      "E": {"port": 9005, "role": "Terrain : jumeau numérique (moteur Airport)"},
+      "G": {"port": 9006, "role": "Gateway : WebSocket + API JSON vers le navigateur"}
+    },
+    "gateway_http_port": 8765,
+    "event_routes": {
+      "$comment": "Destinataires des événements opérationnels émis par A. SAFETY_ALERT part en parallèle vers E (arrêt local, Edge) et D (décision, priorité 0).",
+      "FLIGHT_DELAY": ["E", "B"],
+      "STAND_UNAVAILABLE": ["E", "B"],
+      "SAFETY_ALERT": ["E", "D"],
+      "MAINTENANCE_ALERT": ["E", "B"],
+      "VEHICLE_BREAKDOWN": ["E"],
+      "SECURITY_QUEUE": ["E", "B"]
+    },
+    "mirror_queue": 2000,
+    "send_retries": 20
+  },
+  "realtime": {
+    "$comment": "Échéances (ms réelles) et périodes des flux de l'architecture.",
+    "safety_deadline_ms": 50,
+    "dispatch_deadline_ms": 200,
+    "inference_deadline_ms": 200,
+    "engine_period_ms": 100,
+    "snapshot_hz": 10,
+    "tracking_hz": 2,
+    "clock_sync_s": 1.0,
+    "predict_margin_change_s": 120,
+    "predict_min_interval_s": 1.0,
+    "predict_refresh_s": 3.0,
+    "decision_cost_ms": 0.0
+  },
+  "gateway": {
+    "event_queue": 500,
+    "record_dir": "runs"
+  }
+}

@@ -45,8 +45,8 @@ class JobStatus:
     ALL = (PENDING, WAITING_RESOURCE, RUNNING, DONE, LATE)
 
 
-AIRCRAFT_MODELS = ("small", "medium", "large")
-VEHICLE_TYPES = ("fuel", "catering", "tractor", "cleaning", "baggage", "maintenance")
+# Vocabulaire lu dans data/ (operations.json, airport.json) via common.config
+from common.config import AIRCRAFT_MODELS, VEHICLE_TYPES  # noqa: E402
 
 
 def _check(value: str, allowed: tuple, what: str) -> None:

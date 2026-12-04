@@ -1,10 +1,10 @@
 """
-net/bus.py -- Bus de messages TCP : un JSON par ligne, enveloppe du SPEC.
+net/bus.py -- Bus de messages TCP : un JSON par ligne, enveloppe commune (common/messages.py).
 
-Enveloppe (contrat figé) :  {"id":int, "type":str, "src":"A|B|C|D|E", "ts":float, "data":{...}}
-Ports : A 9001, B 9002, C 9003, D 9004, E 9005.
+Enveloppe :  {"id":int, "type":str, "src":"A|B|C|D|E|G", "ts":float, "data":{...}}
+Ports et types : data/system.json et common/messages.py (une seule définition pour tout le projet).
 
-Choix d'implémentation (le SPEC ne les fixe pas) :
+Choix d'implémentation :
   * ts = horloge murale réelle (time.time(), secondes epoch), pas le temps de simulation ;
     le temps sim éventuel voyage dans data["sim_t"].
   * id = 1_000_000 * rang_du_nœud + compteur local -> uniques entre processus (A=1, B=2...).
@@ -13,6 +13,11 @@ Choix d'implémentation (le SPEC ne les fixe pas) :
   * Envoi : une connexion sortante persistante par destinataire ; si elle est coupée ou
     refusée, reconnexion avec attente croissante puis renvoi (livraison « au moins une
     fois » : un message peut être dupliqué, jamais réordonné sur une même connexion).
+    `send` est bloquant (renvoie True/False) ; `post` dépose dans une file par destinataire
+    vidée par un thread dédié : une tâche temps réel n'attend jamais le réseau.
+  * Miroir vers la gateway G (optionnel) : une copie de chaque message envoyé part vers G par une
+    file BORNÉE qui jette les plus anciens et n'attend jamais : la visualisation ne peut pas
+    ralentir le système temps réel.
   * Journal optionnel (JSONL) de chaque envoi/réception pour reconstituer la chronologie.
 """
 from __future__ import annotations
@@ -20,21 +25,24 @@ from __future__ import annotations
 import itertools
 import json
 import os
+import queue
 import socket
 import threading
 import time
+from collections import deque
 from typing import Callable, Dict, Iterable, Optional
 
-HOST = "127.0.0.1"
-PORTS: Dict[str, int] = {"A": 9001, "B": 9002, "C": 9003, "D": 9004, "E": 9005}
-NODES = tuple(PORTS)
+from common import messages as _messages
+from common.config import CONFIG, system_settings
 
-TYPES = (
-    "FLIGHT_DELAY", "MAINTENANCE_ALERT", "STAND_UNAVAILABLE", "VEHICLE_BREAKDOWN",
-    "JOB_STARTED", "JOB_COMPLETED", "JOB_LATE", "SAFETY_ALERT", "PREDICT_REQUEST",
-    "RISK_UPDATED", "RESOURCE_REQUEST", "RESOURCE_GRANTED", "DISPATCH_ORDER",
-    "DISPATCH_DECISION", "FLIGHT_DEPARTED", "FLIGHT_MISSED",
-)
+HOST = CONFIG.host
+PORTS: Dict[str, int] = {**CONFIG.ports, "G": CONFIG.gateway_port}
+NODES = tuple(PORTS)
+TYPES = _messages.MESSAGE_TYPES
+_NET = system_settings()["network"]
+SEND_RETRIES = int(_NET["send_retries"])
+MIRROR_QUEUE = int(_NET["mirror_queue"])
+NO_MIRROR = ("STATE_SNAPSHOT",)          # trop volumineux et sans intérêt pour la vue réseau
 
 _counters: Dict[str, "itertools.count"] = {}
 _counter_lock = threading.Lock()
@@ -43,7 +51,7 @@ _counter_lock = threading.Lock()
 def _next_id(src: str) -> int:
     with _counter_lock:
         c = _counters.setdefault(src, itertools.count(1))
-        return (ord(src) - ord("A") + 1) * 1_000_000 + next(c)
+        return (NODES.index(src) + 1) * 1_000_000 + next(c)
 
 
 def make_msg(type: str, src: str, data: Optional[dict] = None,
@@ -56,16 +64,8 @@ def make_msg(type: str, src: str, data: Optional[dict] = None,
 
 
 def validate(msg: dict) -> None:
-    """Lève ValueError si l'enveloppe ne respecte pas le SPEC."""
-    if not isinstance(msg, dict):
-        raise ValueError("enveloppe : objet JSON attendu")
-    for k, t in (("id", int), ("type", str), ("src", str), ("ts", (int, float)), ("data", dict)):
-        if k not in msg or not isinstance(msg[k], t) or isinstance(msg[k], bool):
-            raise ValueError(f"enveloppe : champ '{k}' absent ou de mauvais type")
-    if msg["type"] not in TYPES:
-        raise ValueError(f"type inconnu : {msg['type']}")
-    if msg["src"] not in NODES:
-        raise ValueError(f"src inconnue : {msg['src']}")
+    """Lève ValueError si l'enveloppe est invalide (même règle que common.messages.validate)."""
+    _messages.validate(msg)
 
 
 def origin_of(msg: dict) -> dict:
@@ -90,8 +90,9 @@ class BusNode:
     """Un nœud du bus : serveur d'écoute + clients sortants avec reconnexion."""
 
     def __init__(self, name: str, host: str = HOST, ports: Optional[Dict[str, int]] = None,
-                 log_dir: Optional[str] = None):
+                 log_dir: Optional[str] = None, mirror: Optional[str] = None):
         self.name = name
+        self.mirror = mirror if mirror and mirror != name else None
         self.host = host
         self.ports = dict(ports or PORTS)
         self.handlers: Dict[str, Callable[[dict], None]] = {}
@@ -107,8 +108,16 @@ class BusNode:
             os.makedirs(log_dir, exist_ok=True)
             self._log_f = open(os.path.join(log_dir, f"node_{name}.jsonl"), "w",
                                buffering=1, encoding="utf-8")
+        # envoi asynchrone (post) et miroir vers la gateway
+        self._post_q: Dict[str, "queue.Queue"] = {}
+        self._post_lock = threading.Lock()
+        self._mirror_q: deque = deque(maxlen=MIRROR_QUEUE)
+        self._mirror_evt = threading.Event()
+        self._mirror_sock: Optional[socket.socket] = None
+        self._mirror_retry_at = 0.0
         # compteurs
         self.sent = self.received = self.bad_lines = self.reconnects = self.send_failures = 0
+        self.mirror_dropped = 0
 
     # -- journal ------------------------------------------------------------
     def log(self, kind: str, **fields) -> None:
@@ -131,6 +140,8 @@ class BusNode:
         self._srv = s
         self._running.set()
         threading.Thread(target=self._accept_loop, name=f"{self.name}-accept", daemon=True).start()
+        if self.mirror:
+            threading.Thread(target=self._mirror_loop, name=f"{self.name}-mirror", daemon=True).start()
         return self
 
     def _accept_loop(self) -> None:
@@ -172,8 +183,11 @@ class BusNode:
                 pass
 
     # -- émission -----------------------------------------------------------
-    def send(self, dst: str, msg: dict, retries: int = 20, backoff: float = 0.05) -> bool:
+    def send(self, dst: str, msg: dict, retries: int = SEND_RETRIES, backoff: float = 0.05) -> bool:
         """Envoie msg à dst. Reconnexion automatique (attente 50 ms x1.5, plafond 0.5 s)."""
+        if dst == self.mirror:
+            self.to_gateway(msg)
+            return True
         payload = encode(msg)
         with self._out_locks[dst]:
             for attempt in range(retries + 1):
@@ -190,6 +204,8 @@ class BusNode:
                     self.sent += 1
                     self.log("send", id=msg["id"], type=msg["type"], dst=dst,
                              data=msg["data"] if len(payload) < 400 else None)
+                    if self.mirror and msg["type"] not in NO_MIRROR:
+                        self.to_gateway({**msg, "dst": dst})
                     return True
                 except OSError:
                     self._out.pop(dst, None)
@@ -203,11 +219,80 @@ class BusNode:
             return False
 
     def emit(self, type: str, dsts: Iterable[str], data: Optional[dict] = None) -> dict:
-        """Crée un message (src = ce nœud) et l'envoie à chaque destinataire."""
+        """Crée un message (src = ce nœud) et l'envoie à chaque destinataire (bloquant)."""
         msg = make_msg(type, self.name, data)
         for d in dsts:
             self.send(d, msg)
         return msg
+
+    # -- envoi asynchrone ------------------------------------------------------
+    def post(self, dst: str, msg: dict) -> None:
+        """Dépose msg pour dst sans attendre (un thread d'envoi par destinataire, ordre FIFO)."""
+        if dst == self.mirror:
+            self.to_gateway(msg)
+            return
+        with self._post_lock:
+            q = self._post_q.get(dst)
+            if q is None:
+                q = self._post_q[dst] = queue.Queue()
+                threading.Thread(target=self._post_loop, args=(dst, q), daemon=True,
+                                 name=f"{self.name}-post-{dst}").start()
+        q.put(msg)
+
+    def post_emit(self, type: str, dsts: Iterable[str], data: Optional[dict] = None) -> dict:
+        msg = make_msg(type, self.name, data)
+        for d in dsts:
+            self.post(d, msg)
+        return msg
+
+    def _post_loop(self, dst: str, q: "queue.Queue") -> None:
+        while True:
+            msg = q.get()
+            if msg is None:
+                return
+            self.send(dst, msg)
+
+    # -- miroir vers la gateway (best effort, jamais bloquant) ---------------
+    def to_gateway(self, msg: dict) -> None:
+        if not self.mirror:
+            return
+        if len(self._mirror_q) == self._mirror_q.maxlen:
+            self.mirror_dropped += 1
+        self._mirror_q.append(msg)
+        self._mirror_evt.set()
+
+    def _mirror_loop(self) -> None:
+        while self._running.is_set():
+            self._mirror_evt.wait(0.2)
+            self._mirror_evt.clear()
+            while self._mirror_q:
+                if self._mirror_sock is None:
+                    if time.time() < self._mirror_retry_at:
+                        self.mirror_dropped += len(self._mirror_q)
+                        self._mirror_q.clear()                  # G absente : on jette, on n'attend pas
+                        break
+                    try:
+                        s = socket.create_connection((self.host, self.ports[self.mirror]), timeout=0.2)
+                        s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                        s.settimeout(1.0)
+                        self._mirror_sock = s
+                    except OSError:
+                        self._mirror_retry_at = time.time() + 1.0
+                        continue
+                try:
+                    msg = self._mirror_q.popleft()
+                except IndexError:
+                    break
+                try:
+                    self._mirror_sock.sendall(encode(msg))
+                except OSError:
+                    try:
+                        self._mirror_sock.close()
+                    except OSError:
+                        pass
+                    self._mirror_sock = None
+                    self._mirror_retry_at = time.time() + 1.0
+                    self.mirror_dropped += 1
 
     def wait_ready(self, peers: Iterable[str], timeout: float = 10.0) -> bool:
         """Attend que tous les pairs acceptent les connexions."""
@@ -225,7 +310,9 @@ class BusNode:
 
     def stop(self) -> None:
         self._running.clear()
-        for s in [self._srv, *self._out.values(), *self._conns]:
+        for q in list(self._post_q.values()):
+            q.put(None)
+        for s in [self._srv, *self._out.values(), *self._conns, self._mirror_sock]:
             if not s:
                 continue
             try:
@@ -251,9 +338,15 @@ def node_args(argv=None):
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--t0", type=float, default=None, help="instant epoch de départ du scénario")
-    ap.add_argument("--duration", type=float, default=6.0, help="durée du scénario (s) depuis t0")
+    ap.add_argument("--duration", type=float, default=0.0,
+                    help="durée (s réelles) depuis t0 ; 0 = jusqu'à l'arrêt (Ctrl+C)")
     ap.add_argument("--log-dir", default=None)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--scenario", default="tu701", help="scénario de data/scenarios.json")
+    ap.add_argument("--policy", default=None, help="politique initiale du dispatcher (FCFS/MARGIN/AI)")
+    ap.add_argument("--speed", type=float, default=None, help="time_scale (s sim par s réelle)")
+    ap.add_argument("--load", type=int, default=1, help="facteur de charge (A multiplie ses événements)")
+    ap.add_argument("--no-mirror", action="store_true", help="ne pas copier les messages vers la gateway G")
     return ap.parse_args(argv)
 
 
@@ -267,9 +360,12 @@ def run_node(node: BusNode, args, schedule=()):
         if delay > 0:
             time.sleep(delay)
         fn()
-    end = t0 + args.duration
-    while time.time() < end:
-        time.sleep(0.02)
+    end = t0 + args.duration if args.duration > 0 else float("inf")
+    try:
+        while time.time() < end and not getattr(node, "stop_requested", False):
+            time.sleep(0.02)
+    except KeyboardInterrupt:
+        pass
     node.log("stopped", sent=node.sent, received=node.received, bad=node.bad_lines,
              reconnects=node.reconnects, failures=node.send_failures)
     node.stop()

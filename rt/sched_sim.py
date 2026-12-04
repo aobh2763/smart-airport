@@ -409,19 +409,31 @@ def plot_gantt(res: Result, path: str, start: int = 0, end: Optional[int] = None
 # --------------------------------------------------------------------------- #
 #  Exemples
 # --------------------------------------------------------------------------- #
+def task_set(name: str) -> List[Task]:
+    """Jeu de tâches nommé de data/rt_tasks.json (ms entières ; D absent = T)."""
+    from common import data
+    for ts in data.load("rt_tasks")["task_sets"]:
+        if ts["id"] == name:
+            return [Task(t["name"], int(t["C"]), int(t["T"]), t.get("D"), int(t.get("offset", 0)),
+                         tuple(t["arrivals"]) if t.get("arrivals") is not None else None)
+                    for t in ts["tasks"]]
+    raise KeyError(f"jeu de tâches inconnu : {name!r}")
+
+
 def example_a() -> List[Task]:
     """(a) T1(C=20,T=50), T2(C=40,T=70) : U=0.971. RM rate T2, EDF réussit."""
-    return [Task("T1", 20, 50), Task("T2", 40, 70)]
+    return task_set("a")
 
 
 def example_b() -> List[Task]:
     """(b) D<T : alerte sécurité sporadique (T=200, D=50) + acquisition + suivi.
     RM donne la priorité à l'acquisition (T=100 < 200) et l'alerte rate ; DM l'inverse."""
-    return [
-        Task("ALERTE", 10, 200, 50, arrivals=(0, 300, 600)),
-        Task("ACQ", 45, 100),
-        Task("SUIVI", 60, 500),
-    ]
+    return task_set("b")
+
+
+def example_sujet() -> List[Task]:
+    """Exemple du sujet (milestone 5) : SURV 20/5, PAX 50/10, IA 100/20."""
+    return task_set("sujet")
 
 
 def scale_to_utilization(tasks: Sequence[Task], u_target: float) -> List[Task]:
@@ -432,7 +444,7 @@ def scale_to_utilization(tasks: Sequence[Task], u_target: float) -> List[Task]:
 
 def base_c1() -> List[Task]:
     """Jeu de base (c1) : D=T, périodes 50/70/110, charge répartie 40/35/25 %."""
-    return [Task("T1", 20, 50), Task("T2", 25, 70), Task("T3", 28, 110)]
+    return task_set("c1")
 
 
 def breaking_point(base: Sequence[Task], u_grid: Sequence[float],
@@ -491,6 +503,10 @@ def run_examples(which: str, plot_dir: Optional[str] = None) -> str:
     if which in ("b", "all"):
         parts += ["#" * 78, "# (b) D<T : alerte sécurité (C=10, T=200, D=50) -> DM diffère de RM",
                   "#" * 78, report(example_b(), window=(0, 400))]
+    if which in ("sujet", "all"):
+        parts += ["#" * 78, "# (sujet) Exemple du sujet : SURV(C=5,T=20), PAX(C=10,T=50), IA(C=20,T=100)",
+                  "#" * 78, report(example_sujet(), window=(0, 200)), "",
+                  example_c_text(example_sujet(), "sujet : montée en charge du jeu du sujet")]
     if which in ("c", "all"):
         parts += ["#" * 78, "# (c) Montée en charge : seuil de rupture de chaque politique", "#" * 78,
                   example_c_text(base_c1(), "c1 : D=T, T=50/70/110"), "",
@@ -499,7 +515,7 @@ def run_examples(which: str, plot_dir: Optional[str] = None) -> str:
     if plot_dir:
         import os
         os.makedirs(plot_dir, exist_ok=True)
-        sets = {"a": example_a(), "b": example_b()}
+        sets = {"a": example_a(), "b": example_b(), "sujet": example_sujet()}
         for key, ts in sets.items():
             if which in (key, "all"):
                 for p in POLICIES:
@@ -512,7 +528,7 @@ def run_examples(which: str, plot_dir: Optional[str] = None) -> str:
 
 def main(argv: Optional[Sequence[str]] = None) -> None:
     ap = argparse.ArgumentParser(description="Simulateur d'ordonnancement RM/DM/EDF (pas de 1 ms)")
-    ap.add_argument("--example", choices=["a", "b", "c", "all"], default="all")
+    ap.add_argument("--example", choices=["a", "b", "c", "sujet", "all"], default="all")
     ap.add_argument("--plot", metavar="DIR", help="écrit des PNG matplotlib (optionnel) dans DIR")
     ap.add_argument("--out", metavar="FICHIER", help="écrit aussi la sortie texte dans FICHIER")
     args = ap.parse_args(argv)

@@ -88,7 +88,8 @@ def test_stand_unavailable_reassigns_or_delays():
     ap = Airport(seed=1, config=cfg)
     ap.inject("STAND_UNAVAILABLE", {"stand": "S5", "minutes": 60})
     assert ap.rotations["R5"].stand == "S6"
-    ap2 = Airport(seed=1)                                   # 6 avions / 6 stands : pas d'alternative
+    full = default_config().copy_with(n_aircraft=len(default_config().stands))
+    ap2 = Airport(seed=1, config=full)                      # autant d'avions que de stands : pas d'alternative
     ap2.inject("STAND_UNAVAILABLE", {"stand": "S1", "minutes": 10})
     ap2.step(60)
     assert ap2.rotations["R1"].state == RotationState.ARRIVING      # attend

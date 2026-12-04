@@ -1,0 +1,49 @@
+{
+  "$comment": "Opérations au sol : jobs, durées, aléas. Durées de jobs en MINUTES simulées.",
+  "jobs": [
+    {"name": "deboard",     "base_min": 8,  "prereqs": [],                                  "resource": null},
+    {"name": "unload_bags", "base_min": 12, "prereqs": ["deboard"],                         "resource": "baggage"},
+    {"name": "clean",       "base_min": 10, "prereqs": ["deboard"],                         "resource": "cleaning"},
+    {"name": "catering",    "base_min": 12, "prereqs": ["deboard"],                         "resource": "catering"},
+    {"name": "fuel",        "base_min": 15, "prereqs": ["deboard"],                         "resource": "fuel"},
+    {"name": "check",       "base_min": 10, "prereqs": ["deboard"],                         "resource": "maintenance"},
+    {"name": "load_bags",   "base_min": 12, "prereqs": ["unload_bags"],                     "resource": "baggage"},
+    {"name": "board",       "base_min": 15, "prereqs": ["clean", "catering", "load_bags"],  "resource": null},
+    {"name": "pushback",    "base_min": 5,  "prereqs": ["board", "fuel", "check"],          "resource": "tractor"}
+  ],
+  "duration_factor_range": [0.8, 1.4],
+  "large_penalty": 1.2,
+  "vehicle_speed": 8.0,
+  "aircraft_taxi_speed": 10.0,
+  "disruptions": {
+    "breakdown_repair_min": 30.0,
+    "stand_unavailable_min": 20.0,
+    "safety_hold_s": 120.0,
+    "maintenance_extra_min": 10.0
+  },
+  "security_queue": {
+    "$comment": "SECURITY_QUEUE : une file de contrôle trop longue retarde l'embarquement. Retard ajouté au job board = max(0, personnes - nominal) / débit.",
+    "nominal_persons": 40,
+    "throughput_per_min": 12
+  },
+  "random_fleet": {
+    "$comment": "Générateur des scénarios d'étude (default, demo) : avions tirés au hasard avec la graine.",
+    "n_aircraft": 6,
+    "first_arrival_s": 0.0,
+    "arrival_interval_min": 5.0,
+    "turnaround_min": 78.0,
+    "flight_prefix": "TU",
+    "first_flight_number": 701,
+    "model_weights": {"small": 0.3, "medium": 0.5, "large": 0.2},
+    "pax_range": {"small": [40, 90], "medium": [100, 180], "large": [220, 350]}
+  },
+  "risk_dataset": {
+    "$comment": "Générateur du jeu de données d'apprentissage (ai/dataset.py) : charge et perturbations tirées au hasard par épisode.",
+    "turnaround_choices_min": [60, 65, 70, 75, 80, 90],
+    "flight_delays": {"count": [0, 3], "window_s": [0, 1800], "minutes": [5, 30]},
+    "breakdown": {"probability": 0.4, "window_s": [600, 3600]},
+    "maintenance": {"probability": 0.4, "window_s": [600, 3600], "extra_min": [3, 12]},
+    "policies": ["FCFS", "MARGIN"],
+    "horizon_s": 21600
+  }
+}

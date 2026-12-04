@@ -28,7 +28,8 @@ function saveShots(): Plugin {
 
 export default defineConfig({
   plugins: [saveShots()],
-  server: { host: "127.0.0.1", port: 5173 },
+  // le front importe les fichiers JSON partagés avec le backend (../data, ../ai/model.json)
+  server: { host: "127.0.0.1", port: 5173, fs: { allow: [".."] } },
   build: { target: "es2022", chunkSizeWarningLimit: 900 },
   test: { include: ["src/tests/**/*.test.ts"], environment: "node" },
 } as any);

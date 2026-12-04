@@ -5,52 +5,28 @@
 // poste, voies entre postes, dépôt) et fait circuler les avions sur les taxiways.
 
 import type {
-  AircraftModel, BusEvent, Command, Hello, JobStatus, Layout, Metrics, NodeId, Policy,
+  AircraftModel, BusEvent, Command, Hello, JobStatus, Metrics, NodeId, Policy,
   RotationState, Snapshot, VehicleState, VehicleType,
 } from "../types";
 import { airportGeometry } from "../geometry";
 import { CAR, PLANE, drive, leg, type Driver, type Leg, type Pt } from "./drive";
+import {
+  CLOCK_ORIGIN_S, GATE_LABELS, INITIAL_FLIGHTS, JOB_SPECS, LAYOUT, MODEL, RESOURCES, SERVICE, TIMING, WARMUP_S,
+} from "../data";
 
-// ---------------------------------------------------------------- aéroport agrandi : 10 postes
-const STAND_X = Array.from({ length: 10 }, (_, i) => -315 + 70 * i);
-export const LAYOUT: Layout = {
-  stands: Object.fromEntries(STAND_X.map((x, i) => [`S${i + 1}`, { x, y: 0, heading: 270 }])),
-  depot: { x: 445, y: -62 },
-  runway: { x1: -760, y1: 320, x2: 760, y2: 320 },
-  holding: { x: -690, y: 200 },
-};
-export const GATE_LABELS: Record<string, string> = Object.fromEntries(STAND_X.map((_, i) => [`S${i + 1}`, `G${10 + i}`]));
+// ---------------------------------------------------------------- données : data/*.json (voir src/data.ts)
+export { LAYOUT, GATE_LABELS };
 const GEO = airportGeometry(LAYOUT);
 
-const RESOURCES: Record<VehicleType, number> = { fuel: 3, catering: 3, tractor: 3, cleaning: 3, maintenance: 2, baggage: 5 };
-const JOB_SPECS: { name: string; base: number; pre: string[]; res: VehicleType | null }[] = [
-  { name: "deboard", base: 8, pre: [], res: null },
-  { name: "unload_bags", base: 12, pre: ["deboard"], res: "baggage" },
-  { name: "clean", base: 10, pre: ["deboard"], res: "cleaning" },
-  { name: "catering", base: 12, pre: ["deboard"], res: "catering" },
-  { name: "fuel", base: 15, pre: ["deboard"], res: "fuel" },
-  { name: "check", base: 10, pre: ["deboard"], res: "maintenance" },
-  { name: "load_bags", base: 12, pre: ["unload_bags"], res: "baggage" },
-  { name: "board", base: 15, pre: ["clean", "catering", "load_bags"], res: null },
-  { name: "pushback", base: 5, pre: ["board", "fuel", "check"], res: "tractor" },
-];
 const AC_LEN: Record<AircraftModel, number> = { small: 30, medium: 40, large: 58 };
 const AC_SPAN: Record<AircraftModel, number> = { small: 28, medium: 36, large: 52 };
-const TURNAROUND_S = 75 * 60;
-const SAFETY_HOLD_S = 120;
-const REPAIR_S = 30 * 60;
-const STAND_UNAVAILABLE_S = 20 * 60;
-const CLOCK_ORIGIN_S = 10 * 3600;
-const WARMUP_S = 3000;
+const TURNAROUND_S = TIMING.turnaroundS;
+const SAFETY_HOLD_S = TIMING.safetyHoldS;
+const REPAIR_S = TIMING.repairS;
+const STAND_UNAVAILABLE_S = TIMING.standUnavailableS;
 const TAXI_V = 12;
 
-// Régression logistique apprise (ai/model.json)
-const MODEL = {
-  mean: [260.381667633801, 2.3712875843111614, 0.3331274748428815, 4.993569949504123],
-  std: [821.3308987087958, 7.763140131405855, 0.8837961811940714, 2.762724481534446],
-  w: [-4.058967179725095, -0.0695412861236672, 0.26809665671771005, 0.8118055567524471],
-  b: -0.3411881530591429,
-};
+// Régression logistique apprise : poids lus dans ai/model.json (src/data.ts)
 export function learnedRisk(margin: number, delayMin: number, waiting: number, remaining: number): number {
   const f = [margin, delayMin, waiting, remaining];
   let z = MODEL.b;
@@ -71,14 +47,6 @@ function mulberry32(seed: number) {
 // ---------------------------------------------------------------- points de service autour de l'avion
 // Avion au contact : nez vers le terminal (cap 270), donc la droite de l'avion est vers -x.
 // dx, dy relatifs au centre du poste pour un avion de 40 m ; cap de stationnement du véhicule.
-const SERVICE: Record<VehicleType, { dx: number; dy: number; h: number }> = {
-  fuel: { dx: -16, dy: -10, h: 90 },         // devant l'aile droite, à l'écart du réacteur
-  baggage: { dx: -5.5, dy: -12, h: 0 },      // soute avant, perpendiculaire
-  catering: { dx: -5.6, dy: 12, h: 0 },      // porte arrière droite
-  cleaning: { dx: 5.6, dy: 12, h: 180 },     // porte arrière gauche
-  maintenance: { dx: 11, dy: -10, h: 90 },   // devant le réacteur gauche
-  tractor: { dx: 0, dy: -24, h: 90 },        // face au nez
-};
 export function servicePoint(type: VehicleType, standX: number, model: AircraftModel): { x: number; y: number; h: number } {
   const s = SERVICE[type];
   const k = AC_LEN[model] / 40, ks = AC_SPAN[model] / 36;
@@ -177,11 +145,9 @@ export class MockAirport {
         this.vehs.set(id, { id, type, state: "IDLE", target: null, rotation: null, job: null, repairAt: 0, drv: newDriver(slot.x, slot.y, 270), slot, served: 0, goal: "none" });
       }
     }
-    // vague initiale : neuf avions déjà au contact, TU701 attendu à 10:20 en G12 (scénario du sujet)
-    const flights = ["TU512", "TU538", "TU603", "TU611", "TU618", "TU624", "TU630", "TU645", "TU652"];
-    const stands = ["S1", "S2", "S4", "S5", "S6", "S7", "S8", "S9", "S10"];
-    stands.forEach((s, k) => this.schedule(flights[k], s, -2700 + k * 300));
-    this.schedule("TU701", "S3", 1200);
+    // vague initiale : programme « morning_wave » de data/flights.json (scénario du sujet : TU701 en G12)
+    for (const f of INITIAL_FLIGHTS) this.schedule(f.flight, f.stand, f.arrival, f.model, f.offblock);
+    this.nextFlight = 1 + Math.max(...INITIAL_FLIGHTS.map((f) => Number(f.flight.replace(/\D/g, "")) || 0));
     while (this.t < 0) this.advance(1);
     this.silent = false;
   }
@@ -249,17 +215,19 @@ export class MockAirport {
   }
 
   // ------------------------------------------------------------ planification
-  private schedule(flight: string, stand: string, arrivalPlanned: number) {
+  private schedule(flight: string, stand: string, arrivalPlanned: number, fixedModel?: AircraftModel, fixedOffblock?: number) {
     const n = this.nextRot++;
     const r = this.rng();
-    const model: AircraftModel = r < 0.3 ? "small" : r < 0.8 ? "medium" : "large";
-    const large = model === "large" ? 1.2 : 1;
+    const w = TIMING.modelWeights;
+    const model: AircraftModel = fixedModel ?? (r < w.small ? "small" : r < w.small + w.medium ? "medium" : "large");
+    const large = model === "large" ? TIMING.largePenalty : 1;
+    const [f0, f1] = TIMING.durationFactor;
     const rot: MRot = {
-      id: `R${n}`, flight, aircraft: `A${n}`, model, stand, arrivalPlanned, offblock: arrivalPlanned + TURNAROUND_S,
+      id: `R${n}`, flight, aircraft: `A${n}`, model, stand, arrivalPlanned, offblock: fixedOffblock ?? arrivalPlanned + TURNAROUND_S,
       delay_min: 0, state: "ARRIVING", phase: "scheduled", risk: 0, margin: 0, arrival: arrivalPlanned, departed_at: null,
       on_time: null, z: 90, v: 72, riskBucket: 0, drv: newDriver(-1800, LAYOUT.runway.y1, 0),
       jobs: JOB_SPECS.map((s) => ({
-        name: s.name, base: s.base, pre: s.pre, res: s.res, duration: s.base * 60 * (0.8 + 0.6 * this.rng()) * large,
+        name: s.name, base: s.base, pre: s.pre, res: s.res, duration: s.base * 60 * (f0 + (f1 - f0) * this.rng()) * large,
         status: "PENDING", progress: 0, vehicle: null, requested_at: null, late: false,
       })),
     };

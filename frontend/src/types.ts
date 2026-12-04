@@ -132,7 +132,7 @@ export interface Ack { kind: "ack"; req: number; ok: boolean; error?: string }
 export type ServerMessage = Hello | Snapshot | BusEvent | Ack;
 
 export type InjectName =
-  | "FLIGHT_DELAY" | "STAND_UNAVAILABLE" | "SAFETY_ALERT" | "VEHICLE_BREAKDOWN" | "MAINTENANCE_ALERT";
+  | "FLIGHT_DELAY" | "STAND_UNAVAILABLE" | "SAFETY_ALERT" | "VEHICLE_BREAKDOWN" | "MAINTENANCE_ALERT" | "SECURITY_QUEUE";
 
 export type Command =
   | { kind: "inject"; name: InjectName; data: Record<string, unknown> }

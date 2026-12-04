@@ -1,0 +1,411 @@
+{"ts":1796392116.9351819,"node":"B","kind":"ready","t0":1796392119.2512388}
+{"ts":1796392119.281058,"node":"B","kind":"recv","id":5000002,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392119.2876003,"node":"B","kind":"send","id":2000001,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":796.9305584080256,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.2878294,"node":"B","kind":"send","id":2000002,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":872.8909698797954,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.2882414,"node":"B","kind":"send","id":2000003,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":1194.9246976894124,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.2883186,"node":"B","kind":"send","id":2000004,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":436.5932274909692,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.2883615,"node":"B","kind":"send","id":2000005,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":881.7726983102448,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":6,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.288403,"node":"B","kind":"send","id":2000006,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":644.5843286307818,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":8,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.2884412,"node":"B","kind":"send","id":2000007,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1052.2220586753542,"delay_min":0.0,"waiting_jobs":1,"remaining_jobs":8,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.2884784,"node":"B","kind":"send","id":2000008,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1042.7552456113463,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.2885156,"node":"B","kind":"send","id":2000009,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":1281.6000000000004,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.2885506,"node":"B","kind":"send","id":2000010,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1068.0,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"nouvelle rotation"}}
+{"ts":1796392119.3109963,"node":"B","kind":"recv","id":3000001,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.3114686,"node":"B","kind":"recv","id":3000002,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.3115904,"node":"B","kind":"recv","id":3000003,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.3117075,"node":"B","kind":"recv","id":3000004,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.3120086,"node":"B","kind":"recv","id":3000005,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.3121147,"node":"B","kind":"recv","id":3000006,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.312384,"node":"B","kind":"recv","id":3000007,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.3125942,"node":"B","kind":"recv","id":3000008,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.3126843,"node":"B","kind":"recv","id":3000009,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.31292,"node":"B","kind":"recv","id":3000010,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392119.3541005,"node":"B","kind":"recv","id":5000004,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392119.4543476,"node":"B","kind":"recv","id":5000007,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392119.4544718,"node":"B","kind":"recv","id":5000008,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392119.6563952,"node":"B","kind":"recv","id":5000011,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392119.7572527,"node":"B","kind":"recv","id":5000014,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392119.7575526,"node":"B","kind":"recv","id":5000016,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392119.9542737,"node":"B","kind":"recv","id":5000018,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392120.2555027,"node":"B","kind":"recv","id":5000022,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392120.355791,"node":"B","kind":"recv","id":5000025,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392120.3560777,"node":"B","kind":"recv","id":5000027,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392120.3562808,"node":"B","kind":"send","id":2000011,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":883.7313151901949,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392120.356429,"node":"B","kind":"send","id":2000012,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":633.0473050639434,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":6,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392120.3565323,"node":"B","kind":"send","id":2000013,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1049.444117350709,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":8,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392120.3572166,"node":"B","kind":"recv","id":3000011,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392120.3577988,"node":"B","kind":"recv","id":3000012,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392120.3580678,"node":"B","kind":"recv","id":3000013,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392120.9576054,"node":"B","kind":"recv","id":5000034,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392121.556551,"node":"B","kind":"recv","id":5000042,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392122.1551557,"node":"B","kind":"recv","id":5000049,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392122.75776,"node":"B","kind":"recv","id":5000057,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392122.7581465,"node":"B","kind":"send","id":2000014,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":768.3583227169531,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392122.7583973,"node":"B","kind":"send","id":2000015,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":909.3547658142579,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392122.758723,"node":"B","kind":"send","id":2000016,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":1204.241693318028,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392122.7589056,"node":"B","kind":"send","id":2000017,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":441.3247228785799,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392122.7590876,"node":"B","kind":"send","id":2000018,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1024.5055819636086,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392122.7592692,"node":"B","kind":"send","id":2000019,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":1281.6000000000004,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392122.7594395,"node":"B","kind":"send","id":2000020,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1068.0,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392122.7596333,"node":"B","kind":"recv","id":3000014,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392122.7607296,"node":"B","kind":"recv","id":3000015,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392122.7611265,"node":"B","kind":"recv","id":3000016,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392122.7612498,"node":"B","kind":"recv","id":3000017,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392122.7613318,"node":"B","kind":"recv","id":3000018,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392122.7614174,"node":"B","kind":"recv","id":3000019,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392122.7616258,"node":"B","kind":"recv","id":3000020,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392123.2561984,"node":"B","kind":"recv","id":5000063,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392123.756203,"node":"B","kind":"recv","id":5000070,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392123.7565107,"node":"B","kind":"send","id":2000021,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":938.4774527444379,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392123.7566326,"node":"B","kind":"send","id":2000022,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":592.6677225800049,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":6,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392123.7567098,"node":"B","kind":"send","id":2000023,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1039.721322714452,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":8,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392123.7573235,"node":"B","kind":"recv","id":3000021,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392123.757455,"node":"B","kind":"recv","id":3000022,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392123.7578008,"node":"B","kind":"recv","id":3000023,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392123.8573406,"node":"B","kind":"recv","id":5000071,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392123.9572248,"node":"B","kind":"recv","id":5000077,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392123.9575949,"node":"B","kind":"recv","id":5000078,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392123.9577088,"node":"B","kind":"recv","id":5000079,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392123.9577372,"node":"B","kind":"recv","id":5000080,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392124.1887972,"node":"B","kind":"recv","id":1000001,"type":"FLIGHT_DELAY","peer":"A"}
+{"ts":1796392124.1890123,"node":"B","kind":"send","id":2000024,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"retard +25 min","origin":{"id":1000001,"type":"FLIGHT_DELAY","ts":1796392124.1683009}}}
+{"ts":1796392124.189087,"node":"B","kind":"recv","id":1000002,"type":"FLIGHT_DELAY","peer":"A"}
+{"ts":1796392124.1891613,"node":"B","kind":"send","id":2000025,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1008.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"retard +1 min","origin":{"id":1000002,"type":"FLIGHT_DELAY","ts":1796392124.1889076}}}
+{"ts":1796392124.189467,"node":"B","kind":"recv","id":3000024,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392124.1897137,"node":"B","kind":"recv","id":3000025,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392124.2595108,"node":"B","kind":"recv","id":5000084,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392124.259707,"node":"B","kind":"recv","id":5000085,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392124.2598634,"node":"B","kind":"recv","id":5000087,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392124.260129,"node":"B","kind":"send","id":2000026,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":994.9999999999995,"delay_min":0.0,"waiting_jobs":1,"remaining_jobs":8,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392124.2609172,"node":"B","kind":"recv","id":3000026,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392124.3554914,"node":"B","kind":"recv","id":5000088,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392124.355733,"node":"B","kind":"recv","id":5000089,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392124.7544112,"node":"B","kind":"recv","id":5000095,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392124.8544111,"node":"B","kind":"recv","id":5000098,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392124.854649,"node":"B","kind":"send","id":2000027,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":581.1306990131638,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":5,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392124.8550723,"node":"B","kind":"recv","id":3000027,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392125.15627,"node":"B","kind":"recv","id":1000003,"type":"STAND_UNAVAILABLE","peer":"A"}
+{"ts":1796392125.1564372,"node":"B","kind":"send","id":2000028,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"porte indisponible","origin":{"id":1000003,"type":"STAND_UNAVAILABLE","ts":1796392125.1558685}}}
+{"ts":1796392125.156516,"node":"B","kind":"recv","id":1000004,"type":"STAND_UNAVAILABLE","peer":"A"}
+{"ts":1796392125.1570568,"node":"B","kind":"recv","id":3000028,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392125.4546294,"node":"B","kind":"recv","id":5000105,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392125.9552898,"node":"B","kind":"recv","id":5000112,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392125.9554486,"node":"B","kind":"send","id":2000029,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":743.867834981748,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392125.9554973,"node":"B","kind":"send","id":2000030,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":940.6094480437974,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392125.9555311,"node":"B","kind":"send","id":2000031,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":1212.2276895711288,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392125.9555624,"node":"B","kind":"send","id":2000032,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":445.38029035367526,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392125.9561484,"node":"B","kind":"recv","id":3000029,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392125.956261,"node":"B","kind":"recv","id":3000030,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392125.9565048,"node":"B","kind":"recv","id":3000031,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392125.9572072,"node":"B","kind":"recv","id":3000032,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1575148,"node":"B","kind":"recv","id":1000005,"type":"SECURITY_QUEUE","peer":"A"}
+{"ts":1796392126.157887,"node":"B","kind":"send","id":2000033,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":193.86783498174805,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.1581197,"node":"B","kind":"send","id":2000034,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":390.60944804379744,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.1583045,"node":"B","kind":"send","id":2000035,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":662.2276895711288,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.1584609,"node":"B","kind":"send","id":2000036,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":-104.61970964632474,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.158669,"node":"B","kind":"recv","id":3000033,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1589627,"node":"B","kind":"send","id":2000037,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":419.7609599182899,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.1593275,"node":"B","kind":"recv","id":3000034,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1595118,"node":"B","kind":"send","id":2000038,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":19.593675446322777,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":5,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.159749,"node":"B","kind":"send","id":2000039,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":484.16544006516324,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":8,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.1598668,"node":"B","kind":"recv","id":3000035,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1599045,"node":"B","kind":"send","id":2000040,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":444.088658051694,"delay_min":0.0,"waiting_jobs":1,"remaining_jobs":8,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.1600664,"node":"B","kind":"send","id":2000041,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-768.3999999999996,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.1601486,"node":"B","kind":"recv","id":3000036,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1602201,"node":"B","kind":"recv","id":3000037,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.160259,"node":"B","kind":"send","id":2000042,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":458.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000005,"type":"SECURITY_QUEUE","ts":1796392126.157083}}}
+{"ts":1796392126.1603549,"node":"B","kind":"recv","id":3000038,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1603878,"node":"B","kind":"recv","id":3000039,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.16049,"node":"B","kind":"recv","id":3000040,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1605484,"node":"B","kind":"recv","id":3000041,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1605818,"node":"B","kind":"recv","id":3000042,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1604347,"node":"B","kind":"recv","id":1000006,"type":"SECURITY_QUEUE","peer":"A"}
+{"ts":1796392126.160697,"node":"B","kind":"send","id":2000043,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":193.86783498174805,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.1607468,"node":"B","kind":"send","id":2000044,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":390.60944804379744,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.160797,"node":"B","kind":"send","id":2000045,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":662.2276895711288,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.1608424,"node":"B","kind":"send","id":2000046,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":-104.61970964632474,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.1608872,"node":"B","kind":"send","id":2000047,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":419.7609599182899,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.160954,"node":"B","kind":"recv","id":3000043,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1609883,"node":"B","kind":"send","id":2000048,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":19.593675446322777,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":5,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.1611297,"node":"B","kind":"send","id":2000049,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":484.16544006516324,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":8,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.1612084,"node":"B","kind":"recv","id":3000044,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1612616,"node":"B","kind":"send","id":2000050,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":444.088658051694,"delay_min":0.0,"waiting_jobs":1,"remaining_jobs":8,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.161445,"node":"B","kind":"recv","id":3000045,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1614695,"node":"B","kind":"send","id":2000051,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-768.3999999999996,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.1616633,"node":"B","kind":"send","id":2000052,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":458.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"file de s\u00e9curit\u00e9 150 pers.","origin":{"id":1000006,"type":"SECURITY_QUEUE","ts":1796392126.1575062}}}
+{"ts":1796392126.1617162,"node":"B","kind":"recv","id":3000046,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1619108,"node":"B","kind":"recv","id":3000047,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.162155,"node":"B","kind":"recv","id":3000048,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.162317,"node":"B","kind":"recv","id":3000049,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1625588,"node":"B","kind":"recv","id":3000050,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.162742,"node":"B","kind":"recv","id":3000051,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.1629202,"node":"B","kind":"recv","id":3000052,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392126.4551105,"node":"B","kind":"recv","id":5000117,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392126.5543845,"node":"B","kind":"recv","id":5000120,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392126.5545356,"node":"B","kind":"recv","id":5000122,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392126.7543092,"node":"B","kind":"recv","id":5000125,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392127.055973,"node":"B","kind":"recv","id":5000130,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392127.1549838,"node":"B","kind":"recv","id":5000131,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392127.654519,"node":"B","kind":"recv","id":5000138,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392127.6549168,"node":"B","kind":"send","id":2000053,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":731.6225911141456,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.655007,"node":"B","kind":"send","id":2000054,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":956.236789158567,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.6550567,"node":"B","kind":"send","id":2000055,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":1216.2206876976832,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.6551023,"node":"B","kind":"send","id":2000056,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":447.4080740912227,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.6551452,"node":"B","kind":"send","id":2000057,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":993.223590298679,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.6551893,"node":"B","kind":"send","id":2000058,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":552.2881400960614,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":5,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.65523,"node":"B","kind":"send","id":2000059,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1029.998528078197,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":7,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.655273,"node":"B","kind":"send","id":2000060,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1000.6908173848569,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":8,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.6553352,"node":"B","kind":"send","id":2000061,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.655385,"node":"B","kind":"send","id":2000062,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1008.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"marge modifi\u00e9e"}}
+{"ts":1796392127.6556423,"node":"B","kind":"recv","id":3000053,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.655992,"node":"B","kind":"recv","id":3000054,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.6563635,"node":"B","kind":"recv","id":3000055,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.6567414,"node":"B","kind":"recv","id":3000056,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.6570144,"node":"B","kind":"recv","id":3000057,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.657426,"node":"B","kind":"recv","id":3000058,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.657782,"node":"B","kind":"recv","id":3000059,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.6580675,"node":"B","kind":"recv","id":3000060,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.658518,"node":"B","kind":"recv","id":3000061,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392127.6586862,"node":"B","kind":"recv","id":3000062,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392128.1555936,"node":"B","kind":"recv","id":5000145,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392128.7549717,"node":"B","kind":"recv","id":5000153,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392129.2547164,"node":"B","kind":"recv","id":5000159,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392129.7556334,"node":"B","kind":"recv","id":5000166,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392129.9545007,"node":"B","kind":"recv","id":5000168,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392129.9545846,"node":"B","kind":"recv","id":5000169,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392129.9546096,"node":"B","kind":"recv","id":5000170,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392130.254811,"node":"B","kind":"recv","id":5000174,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392130.254898,"node":"B","kind":"recv","id":5000175,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392130.3543262,"node":"B","kind":"recv","id":5000178,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392130.3544953,"node":"B","kind":"send","id":2000063,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":451.4636415663181,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392130.3545578,"node":"B","kind":"send","id":2000064,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":1029.9267347253476,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392130.3546002,"node":"B","kind":"send","id":2000065,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1021.6647041042643,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":6,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392130.3548565,"node":"B","kind":"recv","id":3000063,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.3549647,"node":"B","kind":"recv","id":3000064,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.355087,"node":"B","kind":"recv","id":3000065,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.45483,"node":"B","kind":"recv","id":5000179,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392130.5539963,"node":"B","kind":"recv","id":5000182,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392130.5540762,"node":"B","kind":"recv","id":5000183,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392130.7591305,"node":"B","kind":"recv","id":5000186,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392130.8558638,"node":"B","kind":"recv","id":5000190,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392130.8560846,"node":"B","kind":"send","id":2000066,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":703.0503554230731,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392130.8562527,"node":"B","kind":"send","id":2000067,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":992.7005850930298,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392130.856352,"node":"B","kind":"send","id":2000068,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":1225.5376833263103,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392130.8564544,"node":"B","kind":"send","id":2000069,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":505.58966123411665,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392130.856536,"node":"B","kind":"send","id":2000070,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1016.0958558288999,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":8,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392130.8566127,"node":"B","kind":"send","id":2000071,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392130.8566563,"node":"B","kind":"send","id":2000072,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1008.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392130.8571875,"node":"B","kind":"recv","id":3000066,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.8576407,"node":"B","kind":"recv","id":3000067,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.8578162,"node":"B","kind":"recv","id":3000068,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.8581934,"node":"B","kind":"recv","id":3000069,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.8582392,"node":"B","kind":"recv","id":3000070,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.8583837,"node":"B","kind":"recv","id":3000071,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392130.8585901,"node":"B","kind":"recv","id":3000072,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392131.4544218,"node":"B","kind":"recv","id":5000197,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392131.4545753,"node":"B","kind":"send","id":2000073,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1018.8867627796199,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":5,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392131.45506,"node":"B","kind":"recv","id":3000073,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392131.9568923,"node":"B","kind":"recv","id":5000203,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392131.957599,"node":"B","kind":"recv","id":5000206,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392131.9578874,"node":"B","kind":"send","id":2000074,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":1002.0,"delay_min":0.0,"waiting_jobs":1,"remaining_jobs":1,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392131.958446,"node":"B","kind":"recv","id":3000074,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392132.0568776,"node":"B","kind":"recv","id":5000207,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392132.0575497,"node":"B","kind":"recv","id":5000208,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392132.1568427,"node":"B","kind":"recv","id":5000211,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392132.1570582,"node":"B","kind":"recv","id":5000212,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392132.1573615,"node":"B","kind":"recv","id":5000213,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392132.2563019,"node":"B","kind":"recv","id":5000216,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392132.5546525,"node":"B","kind":"recv","id":5000221,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392132.554824,"node":"B","kind":"send","id":2000075,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":689.0,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":1,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392132.5548913,"node":"B","kind":"send","id":2000076,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1009.4341548905131,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392132.5553532,"node":"B","kind":"recv","id":3000075,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392132.555468,"node":"B","kind":"recv","id":3000076,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392133.0556722,"node":"B","kind":"recv","id":5000228,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392133.0560231,"node":"B","kind":"send","id":2000077,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":959.0,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":1,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392133.0569398,"node":"B","kind":"recv","id":3000077,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392133.1568942,"node":"B","kind":"recv","id":5000229,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392133.256077,"node":"B","kind":"recv","id":5000232,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392133.5558379,"node":"B","kind":"recv","id":5000236,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392133.556281,"node":"B","kind":"recv","id":5000238,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392133.5566082,"node":"B","kind":"send","id":2000078,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":1229.0,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":1,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392133.556942,"node":"B","kind":"send","id":2000079,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":405.5349034178257,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392133.5571432,"node":"B","kind":"send","id":2000080,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":972.8525003855088,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392133.5575163,"node":"B","kind":"recv","id":3000078,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392133.5579226,"node":"B","kind":"recv","id":3000079,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392133.5580783,"node":"B","kind":"recv","id":3000080,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392133.9550567,"node":"B","kind":"recv","id":5000242,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392134.1542099,"node":"B","kind":"recv","id":5000247,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392134.1543179,"node":"B","kind":"send","id":2000081,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":497.3828859164614,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392134.1543663,"node":"B","kind":"send","id":2000082,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1029.300174495222,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":8,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392134.1544037,"node":"B","kind":"send","id":2000083,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392134.1544392,"node":"B","kind":"send","id":2000084,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1008.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392134.1548421,"node":"B","kind":"recv","id":3000081,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392134.1549342,"node":"B","kind":"recv","id":3000082,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392134.1552498,"node":"B","kind":"recv","id":3000083,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392134.1553626,"node":"B","kind":"recv","id":3000084,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392134.555914,"node":"B","kind":"recv","id":5000251,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392134.6555188,"node":"B","kind":"recv","id":5000254,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392134.855425,"node":"B","kind":"recv","id":5000256,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392135.2547793,"node":"B","kind":"recv","id":5000262,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392135.255009,"node":"B","kind":"recv","id":5000264,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392135.2553697,"node":"B","kind":"send","id":2000085,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":493.2794982576338,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392135.255468,"node":"B","kind":"send","id":2000086,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1035.9023338283832,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":7,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392135.256106,"node":"B","kind":"recv","id":3000085,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392135.2565234,"node":"B","kind":"recv","id":3000086,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392135.35572,"node":"B","kind":"recv","id":5000265,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392135.7549913,"node":"B","kind":"recv","id":5000271,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392135.755173,"node":"B","kind":"send","id":2000087,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R1","features":{"margin_s":617.7338720718124,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":1,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392135.7552319,"node":"B","kind":"send","id":2000088,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1055.0204183944293,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392135.7555053,"node":"B","kind":"recv","id":3000087,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392135.755576,"node":"B","kind":"recv","id":3000088,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392136.3554857,"node":"B","kind":"recv","id":5000279,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392136.3558085,"node":"B","kind":"send","id":2000089,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":877.7337903446878,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":1,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392136.3559191,"node":"B","kind":"send","id":2000090,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1040.3037733838241,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":6,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392136.3564916,"node":"B","kind":"recv","id":3000089,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392136.3566656,"node":"B","kind":"recv","id":3000090,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392136.6543624,"node":"B","kind":"recv","id":5000282,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392136.7541819,"node":"B","kind":"recv","id":5000285,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392136.7542586,"node":"B","kind":"recv","id":5000286,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392136.9567666,"node":"B","kind":"recv","id":5000290,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392136.9569902,"node":"B","kind":"send","id":2000091,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R3","features":{"margin_s":1197.9767800131044,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":1,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392136.9570677,"node":"B","kind":"send","id":2000092,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":351.2867768140977,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392136.9571133,"node":"B","kind":"send","id":2000093,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":906.2658936556977,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392136.9573617,"node":"B","kind":"recv","id":3000091,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392136.9576156,"node":"B","kind":"recv","id":3000092,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392136.9578722,"node":"B","kind":"recv","id":3000093,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392137.5559297,"node":"B","kind":"recv","id":5000298,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392137.5561118,"node":"B","kind":"send","id":2000094,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1036.7310768982438,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":5,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392137.5561702,"node":"B","kind":"send","id":2000095,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392137.5562108,"node":"B","kind":"send","id":2000096,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1008.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392137.5565722,"node":"B","kind":"recv","id":3000094,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392137.556869,"node":"B","kind":"recv","id":3000095,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392137.557227,"node":"B","kind":"recv","id":3000096,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392137.6545484,"node":"B","kind":"recv","id":5000299,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392137.654736,"node":"B","kind":"recv","id":5000300,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392138.1541185,"node":"B","kind":"recv","id":5000306,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392138.1542006,"node":"B","kind":"recv","id":5000307,"type":"FLIGHT_DEPARTED","peer":"E"}
+{"ts":1796392138.154224,"node":"B","kind":"departure","rotation":"R1","type":"FLIGHT_DEPARTED","late_min":0.0}
+{"ts":1796392138.1542847,"node":"B","kind":"recv","id":5000309,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392138.154404,"node":"B","kind":"send","id":2000097,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1081.069711825237,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392138.1547036,"node":"B","kind":"recv","id":3000097,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392138.2961555,"node":"B","kind":"recv","id":4000015,"type":"DISPATCH_DECISION","peer":"D"}
+{"ts":1796392138.5561042,"node":"B","kind":"recv","id":5000315,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392138.5563297,"node":"B","kind":"recv","id":5000316,"type":"FLIGHT_DEPARTED","peer":"E"}
+{"ts":1796392138.5563881,"node":"B","kind":"departure","rotation":"R3","type":"FLIGHT_DEPARTED","late_min":0.0}
+{"ts":1796392138.754304,"node":"B","kind":"recv","id":5000320,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392138.7544646,"node":"B","kind":"send","id":2000098,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":483.7049270537027,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392138.754551,"node":"B","kind":"send","id":2000099,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1042.2952526426002,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392138.7548957,"node":"B","kind":"recv","id":3000098,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392138.754972,"node":"B","kind":"recv","id":3000099,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392139.2551613,"node":"B","kind":"recv","id":5000326,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392139.8542333,"node":"B","kind":"recv","id":5000334,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392139.8545456,"node":"B","kind":"send","id":2000100,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R2","features":{"margin_s":836.6968901720904,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":1,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392139.855157,"node":"B","kind":"recv","id":3000100,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392140.3540888,"node":"B","kind":"recv","id":5000339,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392140.354252,"node":"B","kind":"recv","id":5000340,"type":"FLIGHT_DEPARTED","peer":"E"}
+{"ts":1796392140.3542876,"node":"B","kind":"departure","rotation":"R2","type":"FLIGHT_DEPARTED","late_min":0.0}
+{"ts":1796392140.4543726,"node":"B","kind":"recv","id":5000343,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392140.4545805,"node":"B","kind":"send","id":2000101,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":297.03865021037063,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392140.4546657,"node":"B","kind":"send","id":2000102,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":839.6792869258866,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392140.4553037,"node":"B","kind":"recv","id":3000101,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392140.45551,"node":"B","kind":"recv","id":3000102,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392140.9557316,"node":"B","kind":"recv","id":5000350,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392140.9560206,"node":"B","kind":"send","id":2000103,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392140.9560866,"node":"B","kind":"send","id":2000104,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1008.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392140.9579976,"node":"B","kind":"recv","id":3000103,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392140.9583957,"node":"B","kind":"recv","id":3000104,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392141.554705,"node":"B","kind":"recv","id":5000358,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392141.5551002,"node":"B","kind":"send","id":2000105,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1126.6559753291588,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392141.5556464,"node":"B","kind":"recv","id":3000105,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392142.157235,"node":"B","kind":"recv","id":5000365,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392142.157421,"node":"B","kind":"send","id":2000106,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":475.4981517360475,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392142.157543,"node":"B","kind":"send","id":2000107,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1053.4236041313138,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392142.158108,"node":"B","kind":"recv","id":3000106,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392142.1586027,"node":"B","kind":"recv","id":3000107,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392142.7542832,"node":"B","kind":"recv","id":5000373,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392143.0542521,"node":"B","kind":"recv","id":5000376,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392143.0543578,"node":"B","kind":"recv","id":5000377,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392143.2544138,"node":"B","kind":"recv","id":5000381,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392143.254794,"node":"B","kind":"send","id":2000108,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1145.9524632076045,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392143.2553804,"node":"B","kind":"recv","id":3000108,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392143.8541558,"node":"B","kind":"recv","id":5000389,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392143.8542747,"node":"B","kind":"send","id":2000109,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":242.79052360664275,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392143.8543332,"node":"B","kind":"send","id":2000110,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":773.0926801960753,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392143.8548155,"node":"B","kind":"recv","id":3000109,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392143.854912,"node":"B","kind":"recv","id":3000110,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392144.3539498,"node":"B","kind":"recv","id":5000394,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392144.454671,"node":"B","kind":"recv","id":5000396,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392144.4548345,"node":"B","kind":"recv","id":5000398,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392144.455121,"node":"B","kind":"send","id":2000111,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":468.6591723046681,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392144.4552388,"node":"B","kind":"send","id":2000112,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392144.4553125,"node":"B","kind":"send","id":2000113,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1008.0,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392144.4558113,"node":"B","kind":"recv","id":3000111,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392144.4559271,"node":"B","kind":"recv","id":3000112,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392144.456084,"node":"B","kind":"recv","id":3000113,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392144.9578688,"node":"B","kind":"recv","id":5000405,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392145.1540663,"node":"B","kind":"recv","id":5000407,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392145.5551424,"node":"B","kind":"recv","id":5000413,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392145.5553746,"node":"B","kind":"send","id":2000114,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1066.406680868142,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":4,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392145.555891,"node":"B","kind":"recv","id":3000114,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392146.154149,"node":"B","kind":"recv","id":5000420,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392146.1542673,"node":"B","kind":"recv","id":5000422,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392146.6551535,"node":"B","kind":"recv","id":5000428,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392146.655787,"node":"B","kind":"send","id":2000115,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1079.7200429684062,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392146.6559036,"node":"B","kind":"send","id":2000116,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1070.1161313643777,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":3,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392146.657173,"node":"B","kind":"recv","id":3000115,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392146.6579216,"node":"B","kind":"recv","id":3000116,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392147.1547792,"node":"B","kind":"recv","id":5000435,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392147.1550612,"node":"B","kind":"send","id":2000117,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":196.29212937486454,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392147.155143,"node":"B","kind":"send","id":2000118,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":716.0184458562371,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392147.1556518,"node":"B","kind":"recv","id":3000117,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392147.1557586,"node":"B","kind":"recv","id":3000118,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392147.7544162,"node":"B","kind":"recv","id":5000442,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392147.7546184,"node":"B","kind":"send","id":2000119,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":381.8002514123157,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392147.7547135,"node":"B","kind":"send","id":2000120,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392147.754755,"node":"B","kind":"send","id":2000121,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1005.7848316021241,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392147.7554946,"node":"B","kind":"recv","id":3000119,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392147.7555969,"node":"B","kind":"recv","id":3000120,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392147.7556238,"node":"B","kind":"recv","id":3000121,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392148.2554402,"node":"B","kind":"recv","id":5000449,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392148.854803,"node":"B","kind":"recv","id":5000456,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392149.1550164,"node":"B","kind":"recv","id":5000460,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392149.1552336,"node":"B","kind":"recv","id":5000461,"type":"JOB_STARTED","peer":"E"}
+{"ts":1796392149.169299,"node":"B","kind":"recv","id":4000017,"type":"DISPATCH_DECISION","peer":"D"}
+{"ts":1796392149.169524,"node":"B","kind":"recv","id":4000019,"type":"DISPATCH_DECISION","peer":"D"}
+{"ts":1796392149.4555323,"node":"B","kind":"recv","id":5000466,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392149.4559639,"node":"B","kind":"send","id":2000122,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1080.2903776594212,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"avancement des jobs"}}
+{"ts":1796392149.457727,"node":"B","kind":"recv","id":3000122,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392149.9545712,"node":"B","kind":"recv","id":5000472,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392149.9548004,"node":"B","kind":"send","id":2000123,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":1002.4488860226757,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392149.9552028,"node":"B","kind":"recv","id":3000123,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392150.555864,"node":"B","kind":"recv","id":5000480,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392150.5564072,"node":"B","kind":"send","id":2000124,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":139.07730042071853,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392150.5566595,"node":"B","kind":"send","id":2000125,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":649.431839126426,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392150.5581179,"node":"B","kind":"recv","id":3000124,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392150.5582376,"node":"B","kind":"recv","id":3000125,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392151.154187,"node":"B","kind":"recv","id":5000488,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392151.1543674,"node":"B","kind":"send","id":2000126,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R6","features":{"margin_s":303.8306295742093,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392151.1544576,"node":"B","kind":"send","id":2000127,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R9","features":{"margin_s":-218.39999999999964,"delay_min":25.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392151.15451,"node":"B","kind":"send","id":2000128,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R10","features":{"margin_s":1001.9773953414797,"delay_min":1.0,"waiting_jobs":0,"remaining_jobs":9,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392151.1549568,"node":"B","kind":"recv","id":3000126,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392151.1550307,"node":"B","kind":"recv","id":3000127,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392151.1551573,"node":"B","kind":"recv","id":3000128,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392151.6549466,"node":"B","kind":"recv","id":5000494,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392152.254459,"node":"B","kind":"recv","id":5000502,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392152.7551634,"node":"B","kind":"recv","id":5000508,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392152.7557344,"node":"B","kind":"send","id":2000129,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R8","features":{"margin_s":1005.7800318986783,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392152.756609,"node":"B","kind":"recv","id":3000129,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392153.2549086,"node":"B","kind":"recv","id":5000515,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392153.2552326,"node":"B","kind":"send","id":2000130,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R7","features":{"margin_s":925.1777290769448,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392153.2556403,"node":"B","kind":"recv","id":3000130,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392153.8545134,"node":"B","kind":"recv","id":5000522,"type":"STATE_SNAPSHOT","peer":"E"}
+{"ts":1796392153.8547325,"node":"B","kind":"send","id":2000131,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R4","features":{"margin_s":84.82917381697735,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392153.8548121,"node":"B","kind":"send","id":2000132,"type":"PREDICT_REQUEST","dst":"C","data":{"rotation":"R5","features":{"margin_s":582.8452323966148,"delay_min":0.0,"waiting_jobs":0,"remaining_jobs":2,"queue_len":0},"why":"rafra\u00eechissement"}}
+{"ts":1796392153.8552241,"node":"B","kind":"recv","id":3000131,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392153.855365,"node":"B","kind":"recv","id":3000132,"type":"RISK_UPDATED","peer":"C"}
+{"ts":1796392154.0517285,"node":"B","kind":"table_final","rotations":7,"risks":{"R1":0.0395,"R2":0.0137,"R3":0.0023,"R4":0.4425,"R5":0.0632,"R6":0.2116,"R7":0.0122,"R8":0.0082,"R9":0.9508,"R10":0.0727}}
+{"ts":1796392154.154832,"node":"B","kind":"recv","id":5000525,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392154.1558743,"node":"B","kind":"recv","id":5000526,"type":"JOB_COMPLETED","peer":"E"}
+{"ts":1796392154.2561831,"node":"B","kind":"stopped","sent":132,"received":271,"bad":0,"reconnects":0,"failures":0}
+{"ts":1796392154.257851,"node":"B","kind":"recv","id":5000535,"type":"RESOURCE_GRANTED","peer":"E"}
+{"ts":1796392154.2583046,"node":"B","kind":"recv","id":5000536,"type":"RESOURCE_GRANTED","peer":"E"}

@@ -31,7 +31,8 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Simulation de l'aéroport (chronologie + métriques)")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--policy", choices=POLICIES, default="FCFS")
-    p.add_argument("--scenario", choices=("default", "demo"), default="default")
+    p.add_argument("--scenario", choices=tuple(default_config().scenarios), default="default",
+                   help="scénario de data/scenarios.json")
     p.add_argument("--dt", type=float, default=1.0, help="pas de simulation (s sim)")
     p.add_argument("--quiet", action="store_true", help="n'affiche que départs et métriques")
     p.add_argument("--no-risk", action="store_true", help="masque RISK_UPDATED")

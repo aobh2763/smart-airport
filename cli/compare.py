@@ -74,7 +74,7 @@ def print_summary(summary: Dict[str, dict], n_aircraft: int) -> None:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--seeds", type=int, default=50)
-    p.add_argument("--scenario", choices=("default", "demo"), default="default")
+    p.add_argument("--scenario", choices=tuple(default_config().scenarios), default="default")
     p.add_argument("--dt", type=float, default=5.0)
     p.add_argument("--turnaround", type=float, default=None, help="temps au sol prévu (min)")
     p.add_argument("--interval", type=float, default=None, help="décalage entre arrivées (min)")

@@ -33,7 +33,10 @@ def _tie(r: dict):
 
 def prioritize(requests: List[dict], rotations: Dict[str, Rotation], now: float, policy: str,
                risk_fn: Optional[Callable[[dict], float]] = None,
-               cfg: Optional[Config] = None) -> List[dict]:
+               cfg: Optional[Config] = None,
+               risk_override: Optional[Dict[str, float]] = None) -> List[dict]:
+    """risk_override : risques déjà calculés par le nœud IA (C), par rotation. S'il est fourni et
+    qu'une rotation n'y figure pas (C n'a pas répondu à temps), la décision passe en mode dégradé."""
     if policy not in POLICIES:
         raise ValueError(f"politique inconnue : {policy!r}")
     cfg = cfg or default_config()
@@ -50,7 +53,12 @@ def prioritize(requests: List[dict], rotations: Dict[str, Rotation], now: float,
         t0 = time.perf_counter()
         try:
             for r in normal:
-                rk = float(risk_fn(features_for(rotations[r["rotation"]])))
+                if risk_override is not None:
+                    if r["rotation"] not in risk_override:
+                        raise KeyError(f"pas de risque récent de C pour {r['rotation']}")
+                    rk = float(risk_override[r["rotation"]])
+                else:
+                    rk = float(risk_fn(features_for(rotations[r["rotation"]])))
                 if math.isnan(rk):
                     raise ValueError("risque NaN")
                 r["risk"] = rk

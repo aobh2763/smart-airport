@@ -1,0 +1,50 @@
+{
+  "$comment": "Carte de l'aéroport (mètres, x = est, y = nord). Partagée par le moteur Python, la gateway et le front 3D.",
+  "name": "AI Smart Airport (simulé)",
+  "clock_origin": "10:00",
+  "stand_heading": 270,
+  "stands": [
+    {"id": "S1",  "gate": "G10", "x": -315, "y": 0},
+    {"id": "S2",  "gate": "G11", "x": -245, "y": 0},
+    {"id": "S3",  "gate": "G12", "x": -175, "y": 0},
+    {"id": "S4",  "gate": "G13", "x": -105, "y": 0},
+    {"id": "S5",  "gate": "G14", "x": -35,  "y": 0},
+    {"id": "S6",  "gate": "G15", "x": 35,   "y": 0},
+    {"id": "S7",  "gate": "G16", "x": 105,  "y": 0},
+    {"id": "S8",  "gate": "G17", "x": 175,  "y": 0},
+    {"id": "S9",  "gate": "G18", "x": 245,  "y": 0},
+    {"id": "S10", "gate": "G19", "x": 315,  "y": 0}
+  ],
+  "depot": {"x": 445, "y": -62},
+  "depot_slots": {"x0": 397, "y0": -68, "dx": 10.5, "dy": -16, "per_row": 10},
+  "runway": {"x1": -760, "y1": 320, "x2": 760, "y2": 320},
+  "holding": {"x": -690, "y": 200},
+  "routes": {
+    "$comment": "Trajets des avions. arrival : du toucher des roues jusqu'à l'entrée de la voie d'aire ; departure : de la voie d'aire jusqu'au seuil, puis décollage (accélération, rotation, montée).",
+    "taxi_lane_y": 110,
+    "service_road_y": -42,
+    "pushback_m": 110,
+    "arrival": [[-460, 320], [260, 320], [380, 200], [380, 110]],
+    "departure": [[-690, 110], [-690, 200], [-740, 320]],
+    "takeoff_accel": 2.0,
+    "rotate_speed": 70,
+    "climb_gradient": 0.15,
+    "departed_altitude": 150,
+    "approach_s": 60,
+    "approach_speed": 70,
+    "glide_slope": 0.052
+  },
+  "service_points": {
+    "$comment": "Point de travail de chaque type de véhicule, relatif au centre du stand (avion de 40 m), et cap de stationnement h (degrés).",
+    "fuel":        {"dx": -16,  "dy": -10, "h": 90},
+    "baggage":     {"dx": -5.5, "dy": -12, "h": 0},
+    "catering":    {"dx": -5.6, "dy": 12,  "h": 0},
+    "cleaning":    {"dx": 5.6,  "dy": 12,  "h": 180},
+    "maintenance": {"dx": 11,   "dy": -10, "h": 90},
+    "tractor":     {"dx": 0,    "dy": -24, "h": 90}
+  },
+  "fleet": {
+    "$comment": "Nombre de véhicules par type (scénarios d'étude). Un scénario peut le remplacer.",
+    "fuel": 2, "catering": 2, "tractor": 2, "cleaning": 2, "maintenance": 2, "baggage": 3
+  }
+}

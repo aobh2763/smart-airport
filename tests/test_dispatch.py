@@ -132,7 +132,9 @@ def test_engine_runs_with_each_policy_and_logs_reason(policy):
         ap.step(5)
     ap.check_invariants()
     dec = [e for e in ap.events if e["type"] == "DISPATCH_DECISION"]
-    assert dec and all(e["data"]["reason"] and e["data"]["policy"] == policy for e in dec)
+    grants = [e for e in dec if e["data"]["decision"] == "GRANT"]
+    assert grants and all(e["data"]["reason"] and e["data"]["policy"] == policy for e in grants)
+    assert all(e["data"]["reason"] for e in dec)            # MOVE_STAND aussi justifié
 
 
 def test_set_policy_switches_midrun():

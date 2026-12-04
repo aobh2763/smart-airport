@@ -1,0 +1,51 @@
+{
+  "$comment": "Jeux de tâches temps réel. ms entières. D absent = D = T. arrivals = tâche sporadique (dates explicites).",
+  "task_sets": [
+    {
+      "id": "a",
+      "description": "T1(C=20,T=50), T2(C=40,T=70) : U = 0,971. RM rate T2, EDF réussit.",
+      "tasks": [
+        {"name": "T1", "C": 20, "T": 50},
+        {"name": "T2", "C": 40, "T": 70}
+      ]
+    },
+    {
+      "id": "b",
+      "description": "D < T : alerte sécurité sporadique (T=200, D=50) + acquisition + suivi. RM rate l'alerte, DM la tient.",
+      "tasks": [
+        {"name": "ALERTE", "C": 10, "T": 200, "D": 50, "arrivals": [0, 300, 600]},
+        {"name": "ACQ",    "C": 45, "T": 100},
+        {"name": "SUIVI",  "C": 60, "T": 500}
+      ]
+    },
+    {
+      "id": "c1",
+      "description": "Jeu de base pour la montée en charge : D = T, périodes 50/70/110.",
+      "tasks": [
+        {"name": "T1", "C": 20, "T": 50},
+        {"name": "T2", "C": 25, "T": 70},
+        {"name": "T3", "C": 28, "T": 110}
+      ]
+    },
+    {
+      "id": "sujet",
+      "description": "Exemple du sujet (Milestone 5) : surveillance 20/5, files passagers 50/10, analyse IA 100/20.",
+      "tasks": [
+        {"name": "SURV", "C": 5,  "T": 20},
+        {"name": "PAX",  "C": 10, "T": 50},
+        {"name": "IA",   "C": 20, "T": 100}
+      ]
+    }
+  ],
+  "runtime_tasks": {
+    "$comment": "Tâches exécutées en threads par rt/runtime.py (kind : periodic | sporadic | aperiodic). T = période ou écart minimal.",
+    "tasks": [
+      {"name": "ALERTE", "kind": "sporadic", "T_ms": 200, "D_ms": 50,  "work": "alerte",       "mean_extra_ms": 300},
+      {"name": "ACQ",    "kind": "periodic", "T_ms": 100, "D_ms": 100, "work": "acquisition"},
+      {"name": "RESA",   "kind": "sporadic", "T_ms": 100, "D_ms": 100, "work": "reservation",  "mean_extra_ms": 60},
+      {"name": "INFER",  "kind": "sporadic", "T_ms": 200, "D_ms": 200, "work": "inference",    "mean_extra_ms": 100},
+      {"name": "SUIVI",  "kind": "periodic", "T_ms": 500, "D_ms": 500, "work": "suivi"}
+    ],
+    "retrain": {"name": "RETRAIN", "kind": "aperiodic", "T_ms": null, "D_ms": null, "mean_extra_ms": 1200, "min_gap_ms": 800}
+  }
+}

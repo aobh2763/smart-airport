@@ -12,8 +12,8 @@ politiques FCFS et MARGIN, temps au sol tiré entre 60 et 90 min, retards de vol
 alertes maintenance aléatoires. Une ligne = une rotation au stand, photographiée à intervalle
 régulier (`--every`, 240 s simulées) ; étiquette = départ raté (1) ou à l'heure (0) en fin de run.
 
-- apprentissage : 27527 lignes (11914 positives, 43.3 %)
-- test : 9334 lignes (3747 positives, 40.1 %)
+- apprentissage : 28978 lignes (15932 positives, 55.0 %)
+- test : 9742 lignes (4873 positives, 50.0 %)
 - découpage par graine (25 % des graines en test) : aucune ligne d'un même run des deux côtés.
 
 ## Modèle
@@ -23,25 +23,25 @@ pondération des classes (Python pur, sans numpy). Coefficients appris :
 
 | Variable | Moyenne | Écart-type | Poids |
 |---|---:|---:|---:|
-| margin_s | 260.38 | 821.33 | -4.059 |
-| delay_min | 2.37 | 7.76 | -0.070 |
-| waiting_jobs | 0.33 | 0.88 | +0.268 |
-| remaining_jobs | 4.99 | 2.76 | +0.812 |
-| *(biais)* | | | -0.341 |
+| margin_s | 169.11 | 838.89 | -4.154 |
+| delay_min | 2.32 | 7.68 | -0.172 |
+| waiting_jobs | 0.39 | 0.97 | +0.339 |
+| remaining_jobs | 4.96 | 2.77 | +0.891 |
+| *(biais)* | | | +0.387 |
 
 ## Performances sur le jeu de test (seuil 0,5)
 
 | Modèle | Accuracy | Précision | Rappel | F1 | AUC | Log-loss |
 |---|---:|---:|---:|---:|---:|---:|
-| Régression logistique apprise | 0.891 | 0.875 | 0.851 | 0.863 | 0.956 | 0.264 |
-| Heuristique (sigmoïde manuelle) | 0.875 | 0.924 | 0.751 | 0.829 | 0.938 | 0.383 |
+| Régression logistique apprise | 0.884 | 0.906 | 0.857 | 0.881 | 0.959 | 0.264 |
+| Heuristique (sigmoïde manuelle) | 0.830 | 0.948 | 0.699 | 0.805 | 0.938 | 0.410 |
 
-Matrice de confusion du modèle appris : TP=3188, FP=456,
-FN=559, TN=5131.
+Matrice de confusion du modèle appris : TP=4175, FP=433,
+FN=698, TN=4436.
 
 ## Temps d'inférence
 
-0.87 µs en moyenne, p99 = 1.11 µs (10 000 appels, Python 3.14.10).
+3.34 µs en moyenne, p99 = 5.20 µs (10 000 appels, Python 3.13.7).
 C'est très inférieur au budget de 200 ms (`risk_timeout_s`) au-delà duquel le dispatcher
 retombe sur MARGIN.
 

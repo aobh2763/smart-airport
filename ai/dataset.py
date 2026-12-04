@@ -20,6 +20,7 @@ import os
 import random
 from typing import List
 
+from common import data
 from common.config import default_config
 from common.models import RotationState
 from dispatch.risk import FEATURES, features_for
@@ -27,31 +28,33 @@ from sim.engine import Airport
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_OUT = os.path.join(HERE, "data", "risk_dataset.csv")
+GEN = data.clean(data.load("operations"))["risk_dataset"]          # paramètres : data/operations.json
 
 
 def _perturbations(rng: random.Random, cfg) -> List[tuple]:
     """Perturbations aléatoires (t sim en s, nom, données) pour diversifier les situations."""
     out = []
-    for _ in range(rng.randint(0, 3)):
+    fd, bd, mt = GEN["flight_delays"], GEN["breakdown"], GEN["maintenance"]
+    for _ in range(rng.randint(*fd["count"])):
         r = f"R{rng.randint(1, cfg.n_aircraft)}"
-        out.append((rng.uniform(0, 1800), "FLIGHT_DELAY", {"rotation": r, "minutes": rng.randint(5, 30)}))
-    if rng.random() < 0.4:
+        out.append((rng.uniform(*fd["window_s"]), "FLIGHT_DELAY", {"rotation": r, "minutes": rng.randint(*fd["minutes"])}))
+    if rng.random() < bd["probability"]:
         vtype = rng.choice(sorted(cfg.resources))
         vid = rng.choice([v for v, t in cfg.vehicle_ids().items() if t == vtype])
-        out.append((rng.uniform(600, 3600), "VEHICLE_BREAKDOWN", {"vehicle": vid}))
-    if rng.random() < 0.4:
+        out.append((rng.uniform(*bd["window_s"]), "VEHICLE_BREAKDOWN", {"vehicle": vid}))
+    if rng.random() < mt["probability"]:
         r = f"R{rng.randint(1, cfg.n_aircraft)}"
-        out.append((rng.uniform(600, 3600), "MAINTENANCE_ALERT", {"rotation": r, "extra_min": rng.randint(3, 12)}))
+        out.append((rng.uniform(*mt["window_s"]), "MAINTENANCE_ALERT", {"rotation": r, "extra_min": rng.randint(*mt["extra_min"])}))
     return sorted(out, key=lambda x: x[0])
 
 
 def run_episode(seed: int, policy: str, every: float = 120.0, dt: float = 5.0) -> List[dict]:
     rng = random.Random(10_000 + seed)
-    cfg = default_config().copy_with(turnaround_min=rng.choice([60, 65, 70, 75, 80, 90]))
+    cfg = default_config().copy_with(turnaround_min=rng.choice(GEN["turnaround_choices_min"]))
     ap = Airport(seed=seed, policy=policy, scenario="default", config=cfg)
     pending = _perturbations(rng, cfg)
     samples, next_sample = [], every
-    while not ap.is_finished() and ap.t < 6 * 3600:
+    while not ap.is_finished() and ap.t < GEN["horizon_s"]:
         while pending and pending[0][0] <= ap.t:
             _, name, data = pending.pop(0)
             ap.inject(name, data)
@@ -68,7 +71,7 @@ def run_episode(seed: int, policy: str, every: float = 120.0, dt: float = 5.0) -
     return samples
 
 
-def build(n_seeds: int, every: float = 120.0, policies=("FCFS", "MARGIN")) -> List[dict]:
+def build(n_seeds: int, every: float = 120.0, policies=tuple(GEN["policies"])) -> List[dict]:
     rows = []
     for seed in range(1, n_seeds + 1):
         for pol in policies:

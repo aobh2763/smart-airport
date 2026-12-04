@@ -3,6 +3,7 @@ import threading
 
 import pytest
 
+from common import data
 from common.config import Config, default_config, JOB_SPECS
 from common.messages import (MESSAGE_TYPES, MessageFactory, decode, encode,
                              make_message, validate)
@@ -12,17 +13,48 @@ from common.models import (Aircraft, Job, JobStatus, Rotation, RotationState,
 
 # ------------------------------- config ------------------------------------ #
 
-def test_default_config_matches_spec():
+def test_default_config_comes_from_data_files():
+    """Les valeurs de Config sont celles de data/*.json (aucune donnée en dur dans le code)."""
+    airport = data.clean(data.load("airport"))
+    ops = data.clean(data.load("operations"))
+    system = data.clean(data.load("system"))
     c = default_config()
-    assert list(c.stands) == ["S1", "S2", "S3", "S4", "S5", "S6"]
-    assert [c.stands[s][0] for s in c.stands] == [-150, -90, -30, 30, 90, 150]
-    assert all(y == 0 for _, y in c.stands.values())
-    assert c.depot == (0, -120) and c.holding == (0, 120)
-    assert c.runway_start == (-250, 200) and c.runway_end == (250, 200)
-    assert c.resources == {"fuel": 2, "catering": 2, "tractor": 2,
-                           "cleaning": 2, "maintenance": 2, "baggage": 3}
-    assert c.time_scale == 30 and c.vehicle_speed == 8
-    assert c.ports == {"A": 9001, "B": 9002, "C": 9003, "D": 9004, "E": 9005}
+    assert list(c.stands) == [s["id"] for s in airport["stands"]]
+    assert [c.stands[s["id"]] for s in airport["stands"]] == [(s["x"], s["y"]) for s in airport["stands"]]
+    assert c.gate_labels["S3"] == "G12"                       # porte du scénario du sujet
+    assert c.depot == (airport["depot"]["x"], airport["depot"]["y"])
+    assert c.runway_start == (airport["runway"]["x1"], airport["runway"]["y1"])
+    assert c.resources == airport["fleet"]
+    assert c.time_scale == system["time"]["time_scale"] and c.vehicle_speed == ops["vehicle_speed"]
+    assert c.turnaround_min == ops["random_fleet"]["turnaround_min"]
+    assert c.ports == {n: v["port"] for n, v in system["network"]["nodes"].items() if n != "G"}
+    assert c.gateway_port == system["network"]["nodes"]["G"]["port"]
+    assert set(c.scenarios) >= {"default", "demo", "tu701", "final", "gates"}
+
+
+def test_data_dir_can_be_replaced(tmp_path):
+    """SMART_AIRPORT_DATA pointe vers une autre copie des données : la config suit."""
+    import os
+    import shutil
+    import subprocess
+    import sys
+    for name in data.FILES:
+        shutil.copy(os.path.join(data.data_dir(), f"{name}.json"), tmp_path / f"{name}.json")
+    ops = json.loads((tmp_path / "operations.json").read_text(encoding="utf-8"))
+    ops["vehicle_speed"] = 12.5
+    (tmp_path / "operations.json").write_text(json.dumps(ops), encoding="utf-8")
+    out = subprocess.run([sys.executable, "-c", "from common.config import CONFIG; print(CONFIG.vehicle_speed)"],
+                         cwd=data.ROOT, env={**os.environ, "SMART_AIRPORT_DATA": str(tmp_path)},
+                         capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "12.5"
+
+
+def test_collections_have_ids():
+    cols = data.collections()
+    for name, items in cols.items():
+        assert items, name
+        assert all("id" in it for it in items), name
+    assert any(f["id"] == "TU701" and f["pax"] == 240 for f in cols["flights"])
 
 
 def test_job_graph_is_acyclic_and_matches_spec():
@@ -41,7 +73,7 @@ def test_job_graph_is_acyclic_and_matches_spec():
 
 def test_vehicle_ids():
     ids = default_config().vehicle_ids()
-    assert len(ids) == 13
+    assert len(ids) == sum(default_config().resources.values())
     assert ids["FUEL1"] == "fuel" and ids["BAGGAGE3"] == "baggage"
 
 
@@ -49,9 +81,9 @@ def test_config_is_modifiable_and_validated():
     c = Config(n_aircraft=4, turnaround_min=50)
     assert c.n_aircraft == 4
     d = c.copy_with(arrival_interval_min=3)
-    assert d.arrival_interval_min == 3 and c.arrival_interval_min == 5
+    assert d.arrival_interval_min == 3 and c.arrival_interval_min == default_config().arrival_interval_min
     with pytest.raises(ValueError):
-        Config(n_aircraft=7)                       # plus d'avions que de stands
+        Config(n_aircraft=len(default_config().stands) + 1)     # plus d'avions que de stands
     with pytest.raises(ValueError):
         Config(default_policy="LIFO")
 
@@ -132,7 +164,8 @@ def test_unknown_type_or_src_rejected():
 
 
 def test_all_spec_types_covered():
-    assert len(MESSAGE_TYPES) == 16 and "DISPATCH_DECISION" in MESSAGE_TYPES
+    assert len(MESSAGE_TYPES) == 19 and "DISPATCH_DECISION" in MESSAGE_TYPES
+    assert {"STATE_SNAPSHOT", "CONTROL", "SECURITY_QUEUE"} <= set(MESSAGE_TYPES)
 
 
 def test_ids_unique_and_increasing_under_threads():

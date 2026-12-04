@@ -1,88 +1,150 @@
 """
-Nœud B (port 9002) -- suivi des rotations. Table simplifiée (pas encore le moteur).
-Tient la table des rotations (6 rotations, off-block en minutes sim), met à jour les retards,
-demande une prédiction à C, reçoit le risque, suit les jobs (JOB_STARTED/COMPLETED -> JOB_LATE).
-Génère aussi la « rafale de demandes » de ressources (40 RESOURCE_REQUEST en ~20 ms) à t0+3.0.
-Phase 2 : la table viendra du moteur Airport.snapshot().
+Nœud B (port 9002) -- SUIVI des rotations (et de la file passagers).
+
+* Table des rotations alimentée par E (STATE_SNAPSHOT « table », 2 Hz) : les vraies variables du
+  modèle IA (`dispatch.risk.features_for` calculées par le moteur), l'état et la porte.
+* Détecte les situations à analyser et demande une prédiction à C (PREDICT_REQUEST) :
+    - tout de suite sur un événement de A (retard, maintenance, file de sécurité, porte fermée),
+      avec les variables corrigées de l'effet attendu de l'événement ;
+    - quand la marge a changé de plus de `predict_margin_change_s`, ou que le nombre de jobs restants
+      ou en attente a changé, et au moins toutes les `predict_refresh_s` (risque jamais périmé chez D).
+* Suit les jobs (E) et escalade vers D les jobs en retard (JOB_LATE).
+Paramètres : data/system.json (realtime) et data/operations.json (security_queue).
 """
 import threading
+import time
 
+from common.config import default_config
 from net.bus import BusNode, node_args, run_node, origin_of
-
-RESOURCES = ["fuel", "catering", "tractor", "cleaning", "maintenance", "baggage"]
 
 
 def main(argv=None):
     args = node_args(argv)
-    n = BusNode("B", log_dir=args.log_dir)
+    cfg = default_config()
+    rt = cfg.realtime
+    n = BusNode("B", log_dir=args.log_dir, mirror=None if args.no_mirror else "G")
     lock = threading.Lock()
-    # margin_s : marge estimée (s) = off-block - fin prévue des jobs. 15 min au départ, puis
-    # réduite par les retards et les rallongements de maintenance (estimation de la table stub).
-    table = {f"R{i}": {"stand": f"S{i}", "offblock_min": 60 + 5 * (i - 1), "risk": 0.2,
-                       "state": "AT_STAND", "jobs_done": 0, "margin_s": 900.0,
-                       "delay_min": 0.0} for i in range(1, 7)}
+    table = {}            # rotation -> ligne de E
+    last = {}             # rotation -> {"t", "margin", "rem", "wait"} de la dernière prédiction
+    risk = {}
 
-    def predict(msg):
-        """Met à jour la table puis demande une prédiction de risque à C."""
-        d = msg["data"]
-        rot = d.get("rotation")
+    def request(rot, feats, origin, why):
+        with lock:
+            last[rot] = {"t": time.time(), "margin": feats.get("margin_s", 0.0),
+                         "rem": feats.get("remaining_jobs"), "wait": feats.get("waiting_jobs")}
+        data = {"rotation": rot, "features": feats, "why": why}
+        if origin:
+            data["origin"] = origin
+        n.emit("PREDICT_REQUEST", ["C"], data)
+
+    def on_table(msg):
+        rows = msg["data"].get("table", {})
+        todo = []
+        now = time.time()
+        with lock:
+            table.clear()
+            table.update(rows)
+            for rot, row in rows.items():
+                f = row["features"]
+                p = last.get(rot)
+                if p and now - p["t"] < rt["predict_min_interval_s"]:
+                    continue
+                why = None
+                if p is None:
+                    why = "nouvelle rotation"
+                elif abs(f["margin_s"] - p["margin"]) >= rt["predict_margin_change_s"]:
+                    why = "marge modifiée"
+                elif f["remaining_jobs"] != p["rem"] or f["waiting_jobs"] != p["wait"]:
+                    why = "avancement des jobs"
+                elif now - p["t"] >= rt["predict_refresh_s"]:
+                    why = "rafraîchissement"
+                if why:
+                    todo.append((rot, dict(f), why))
+        for rot, f, why in todo:
+            request(rot, f, None, why)
+
+    n.on("STATE_SNAPSHOT", on_table)
+
+    def adjusted(rot, delta_margin_s=0.0, delta_delay_min=0.0):
         with lock:
             row = table.get(rot)
             if row is None:
-                return
-            if msg["type"] == "FLIGHT_DELAY":
-                # l'off-block ne bouge pas : un retard d'arrivée consomme la marge
-                row["delay_min"] += d.get("delay_min", 0)
-                row["margin_s"] -= 60.0 * d.get("delay_min", 0)
-            elif msg["type"] == "MAINTENANCE_ALERT":
-                row["margin_s"] -= 300.0 * d.get("severity", 1)     # ~5 min de contrôle en plus par niveau
-            # mêmes variables que dispatch.risk.features_for (entrées du modèle appris)
-            feats = {"margin_s": row["margin_s"], "delay_min": row["delay_min"], "waiting_jobs": 0,
-                     "remaining_jobs": max(0, 9 - row["jobs_done"]), "queue_len": 0}
-        n.emit("PREDICT_REQUEST", ["C"], {"rotation": rot, "features": feats,
-                                          "origin": origin_of(msg)})
+                return None
+            f = dict(row["features"])
+        f["margin_s"] -= delta_margin_s
+        f["delay_min"] += delta_delay_min
+        return f
 
-    n.on("FLIGHT_DELAY", predict)
-    n.on("MAINTENANCE_ALERT", predict)
+    def on_event(msg):
+        d, typ = msg["data"], msg["type"]
+        origin = origin_of(msg)
+        if typ == "FLIGHT_DELAY":
+            m = float(d.get("minutes", d.get("delay_min", 0)))
+            f = adjusted(d.get("rotation"), m * 60.0, m)
+            if f:
+                request(d["rotation"], f, origin, f"retard +{m:g} min")
+        elif typ == "MAINTENANCE_ALERT":
+            f = adjusted(d.get("rotation"), float(d.get("extra_min", cfg.maintenance_extra_min)) * 60.0)
+            if f:
+                request(d["rotation"], f, origin, "maintenance")
+        elif typ == "SECURITY_QUEUE":
+            extra = max(0.0, d.get("persons", 0) - cfg.security_nominal_persons) / cfg.security_throughput_per_min * 60.0
+            with lock:
+                rots = [r for r, row in table.items() if row["state"] in ("ARRIVING", "AT_STAND")]
+            for rot in rots:
+                f = adjusted(rot, extra)
+                if f:
+                    request(rot, f, origin, f"file de sécurité {d.get('persons')} pers.")
+        elif typ == "STAND_UNAVAILABLE":
+            with lock:
+                rots = [r for r, row in table.items() if row["stand"] == d.get("stand") and row["state"] == "ARRIVING"]
+            for rot in rots:
+                f = adjusted(rot)
+                if f:
+                    request(rot, f, origin, "porte indisponible")
+
+    for t in ("FLIGHT_DELAY", "MAINTENANCE_ALERT", "SECURITY_QUEUE", "STAND_UNAVAILABLE"):
+        n.on(t, on_event)
 
     def on_risk(msg):
         with lock:
-            row = table.get(msg["data"].get("rotation"))
-            if row:
-                row["risk"] = msg["data"]["risk"]
+            risk[msg["data"].get("rotation")] = msg["data"].get("risk")
 
     n.on("RISK_UPDATED", on_risk)
 
-    def on_job_completed(msg):
+    def on_job_late(msg):
         d = msg["data"]
+        n.emit("JOB_LATE", ["D"], {"rotation": d.get("rotation"), "job": d.get("job"),
+                                   "jobs": d.get("jobs"), "origin": origin_of(msg)})
+
+    n.on("JOB_LATE", on_job_late)
+
+    def on_departed(msg):
+        rot = msg["data"].get("rotation")
         with lock:
-            row = table.get(d.get("rotation"))
-            if row:
-                row["jobs_done"] += 1
-        if d.get("late"):
-            n.emit("JOB_LATE", ["D"], {"rotation": d.get("rotation"), "job": d.get("job"),
-                                       "origin": origin_of(msg)})
+            table.pop(rot, None)
+            last.pop(rot, None)
+        n.log("departure", rotation=rot, type=msg["type"], late_min=msg["data"].get("late_min"))
 
-    n.on("JOB_COMPLETED", on_job_completed)
-    n.on("JOB_STARTED", lambda m: n.log("job_started", rotation=m["data"].get("rotation")))
-    for t in ("STAND_UNAVAILABLE", "DISPATCH_DECISION", "RESOURCE_GRANTED", "VEHICLE_BREAKDOWN"):
-        n.on(t, lambda m: None)          # reçus, enregistrés par le journal
+    n.on("FLIGHT_DEPARTED", on_departed)
+    n.on("FLIGHT_MISSED", on_departed)
 
-    def burst():
-        """Rafale : 40 demandes de ressources sur 6 rotations, espacées d'environ 0,5 ms."""
-        import time
-        for k in range(40):
-            n.emit("RESOURCE_REQUEST", ["D"], {"rotation": f"R{1 + k % 6}",
-                                               "resource": RESOURCES[k % 6],
-                                               "since": time.time(), "burst_k": k})
-            time.sleep(0.0005)
-        n.log("burst_done", count=40)
+    def on_control(msg):
+        if msg["data"].get("action") == "reset":
+            with lock:
+                table.clear()
+                last.clear()
+                risk.clear()
+
+    n.on("CONTROL", on_control)
+    for t in ("JOB_STARTED", "JOB_COMPLETED", "RESOURCE_GRANTED", "VEHICLE_BREAKDOWN", "DISPATCH_DECISION"):
+        n.on(t, lambda m: None)            # reçus et journalisés
 
     def final():
         with lock:
-            n.log("table_final", table=table)
+            n.log("table_final", rotations=len(table), risks=dict(risk))
 
-    run_node(n, args, [(3.0, burst), (args.duration - 0.1, final)])
+    run_node(n, args, [(max(0.0, args.duration - 0.2), final)] if args.duration > 0 else ())
 
 
 if __name__ == "__main__":

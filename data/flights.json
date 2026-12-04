@@ -1,0 +1,23 @@
+{
+  "$comment": "Programmes de vols nommés. Heures HH:MM ; 'stand' = identifiant du poste (voir airport.json). departure = off-block (deadline).",
+  "schedules": [
+    {
+      "id": "morning_wave",
+      "description": "Vague du matin : huit avions déjà au contact, TU701 attendu à 10:20 en G12 et TU702 à 10:25 en G17 (scénario du sujet).",
+      "flights": [
+        {"id": "TU512", "model": "medium", "pax": 150, "stand": "S1",  "arrival": "09:15", "departure": "10:30"},
+        {"id": "TU538", "model": "small",  "pax": 72,  "stand": "S2",  "arrival": "09:20", "departure": "10:35"},
+        {"id": "TU603", "model": "medium", "pax": 164, "stand": "S4",  "arrival": "09:25", "departure": "10:40"},
+        {"id": "TU611", "model": "large",  "pax": 280, "stand": "S5",  "arrival": "09:30", "departure": "10:45"},
+        {"id": "TU618", "model": "medium", "pax": 132, "stand": "S6",  "arrival": "09:35", "departure": "10:50"},
+        {"id": "TU624", "model": "small",  "pax": 84,  "stand": "S7",  "arrival": "09:40", "departure": "10:55"},
+        {"id": "TU645", "model": "medium", "pax": 171, "stand": "S9",  "arrival": "09:50", "departure": "11:05"},
+        {"id": "TU652", "model": "medium", "pax": 140, "stand": "S10", "arrival": "09:55", "departure": "11:10"},
+        {"id": "TU701", "model": "large",  "pax": 240, "stand": "S3",  "arrival": "10:20", "departure": "11:50",
+         "connecting_pax": 35, "connection_departure": "11:15", "origin": "Paris CDG"},
+        {"id": "TU702", "model": "medium", "pax": 158, "stand": "S8",  "arrival": "10:25", "departure": "11:40",
+         "connecting_pax": 12, "connection_departure": "11:50", "origin": "Rome FCO"}
+      ]
+    }
+  ]
+}

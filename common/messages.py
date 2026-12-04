@@ -6,8 +6,7 @@ Enveloppe unique pour les événements du moteur ET les messages réseau :
     {"id": int, "type": str, "src": "A|B|C|D|E", "ts": float, "data": {...}}
 
 * id   : entier incrémental, unique dans le processus, thread-safe.
-* ts   : DÉCISION À CONFIRMER avec Claude 2 :
-         - événements émis par le moteur  -> ts = temps SIM (s)
+* ts   : - événements émis par le moteur  -> ts = temps SIM (s)
          - messages réseau (net/)         -> ts = horloge murale time.time() (pour mesurer la
            latence) ; le temps sim éventuel va dans data["sim_t"].
          `make_message(..., ts=None)` utilise time.time() ; le moteur passe ts=t_sim.
@@ -20,19 +19,24 @@ import threading
 import time
 from typing import Any, Dict, Optional
 
-from common.config import NODES
+from common.config import ALL_NODES
 
-# Types autorisés (SPEC)
+NODES = ALL_NODES            # A..E + G (gateway)
+
+# Types autorisés : UNE seule liste, partagée par le moteur (sim/) et le bus TCP (net/).
 MESSAGE_TYPES = (
     "FLIGHT_DELAY", "MAINTENANCE_ALERT", "STAND_UNAVAILABLE", "VEHICLE_BREAKDOWN",
+    "SECURITY_QUEUE",
     "JOB_STARTED", "JOB_COMPLETED", "JOB_LATE", "SAFETY_ALERT",
     "PREDICT_REQUEST", "RISK_UPDATED", "RESOURCE_REQUEST", "RESOURCE_GRANTED",
     "DISPATCH_ORDER", "DISPATCH_DECISION", "FLIGHT_DEPARTED", "FLIGHT_MISSED",
+    "STATE_SNAPSHOT",        # E -> G (état complet, 10 Hz) et E -> B (table de suivi, 2 Hz)
+    "CONTROL",               # commandes : G -> A/D/E (front), E -> A (horloge)
 )
 
 # Événements qu'on peut injecter depuis l'extérieur (Airport.inject)
 INJECTABLE = ("FLIGHT_DELAY", "VEHICLE_BREAKDOWN", "STAND_UNAVAILABLE",
-              "SAFETY_ALERT", "MAINTENANCE_ALERT")
+              "SAFETY_ALERT", "MAINTENANCE_ALERT", "SECURITY_QUEUE")
 
 ENVELOPE_KEYS = ("id", "type", "src", "ts", "data")
 

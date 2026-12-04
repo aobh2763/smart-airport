@@ -55,6 +55,7 @@ export function eventText(e: BusEvent, n: Names, all: boolean): { html: string; 
     case "SAFETY_ALERT": return { html: `Alerte sécurité porte ${g()}`, cls: "safety" };
     case "VEHICLE_BREAKDOWN": return { html: `Panne du véhicule <b>${esc(d.vehicle)}</b>`, cls: "bad" };
     case "MAINTENANCE_ALERT": return { html: `Maintenance ${f()} : contrôle +${Math.round(d.extra_min)} min`, cls: "warn" };
+    case "SECURITY_QUEUE": return { html: `File de sécurité : <b>${esc(d.persons)} personnes</b>${Number(d.extra_min) > 0 ? ` · embarquement +${Number(d.extra_min).toFixed(1)} min` : ""}`, cls: Number(d.extra_min) > 0 ? "warn" : "" };
     case "JOB_LATE": return { html: `${f()} : ${esc(JOB_FR[d.job] ?? d.job)} hors délai`, cls: "bad" };
     case "FLIGHT_DEPARTED": return { html: `${f()} parti à l'heure`, cls: "" };
     case "FLIGHT_MISSED": return { html: `${f()} parti en retard (<b>+${Number(d.late_min).toFixed(1)} min</b>)`, cls: "bad" };

@@ -520,3 +520,17 @@ Touche **U** : masque toute l'interface (barre du haut, panneaux et onglets, doc
 boutons de vue, étiquettes des avions, halos de risque et anneaux de sélection). La scène 3D occupe
 alors tout l'écran ; seules les notifications restent visibles. **U** de nouveau réaffiche tout.
 Utile pour la démonstration ou pour faire des captures. Documenté dans l'aide (chapitres 2 et 13).
+
+## 18. Branchement sur le backend réel
+
+- `?live` (sans valeur) se connecte à `ws://<hôte>:8765/` ; `?live=ws://…` reste possible.
+  Lancer `python -m net.launcher --duration 0` (5 nœuds + gateway) ou
+  `python -m gateway.server --standalone` (moteur seul).
+- Le mode factice et le backend lisent les **mêmes données** : `src/data.ts` importe
+  `data/airport.json`, `operations.json`, `flights.json`, `scenarios.json` et `ai/model.json`
+  (Vite : `server.fs.allow: [".."]`, TypeScript : `resolveJsonModule`). Plus aucune carte, flotte,
+  liste de vols ou poids de modèle recopié dans le code du front.
+- Nouveaux champs du moteur réel : `aircraft[].z` (approche et décollage), `vehicles[].heading`,
+  `stands[].hold_until / available_at / gate`, `rotations[].flight / model`, `snapshot.engine`
+  (gigue de la tâche périodique), `metrics.dispatch` (décisions locales, de D, dégradées).
+- Nouvel événement `SECURITY_QUEUE` (file de contrôle) affiché dans le journal.

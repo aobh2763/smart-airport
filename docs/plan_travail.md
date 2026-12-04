@@ -1,5 +1,16 @@
 # Plan de travail : finition du backend, gateway et front 3D
 
+> **État (décembre 2026) : phases 1 et 2 réalisées.**
+> B1 contrat unique (`common/messages.py`, nœud G, `STATE_SNAPSHOT`, `CONTROL`, `SECURITY_QUEUE`) ·
+> B2 dispatch externe (`Airport(dispatch_mode="remote")`, repli MARGIN) · B3 E héberge le moteur
+> (`sim/runner.py`, tâche périodique 100 ms) · B4 D utilise `dispatch.decide` (politiques + admission) et
+> le moniteur de portes `GateBoard` · B5 B suit l'état réel de E · B6 scénarios TU701 / final / gates
+> dans `data/scenarios.json` · B7 mesures de bout en bout et ×2 (`python -m net.launcher --compare-load`,
+> `docs/net_charge.md`) · B8 tests d'intégration (`tests/test_integration.py`) · G1–G5 gateway
+> (`gateway/server.py` : WebSocket sans dépendance, isolation, enregistrement, mode `--standalone`,
+> API REST JSON). Toutes les données sont dans `data/*.json` (aucune donnée métier en dur dans le code).
+> Guide des techniques pour le rapport : [`docs/guide_techniques.md`](guide_techniques.md).
+
 Document de suivi pour la suite du projet. Il décrit l'état actuel des nœuds A à E, l'architecture
 visée, puis la liste ordonnée des tâches avec leurs critères de fin. Le front 3D est décrit en détail
 dans [`frontend/design.md`](../frontend/design.md).

@@ -1,0 +1,73 @@
+{
+  "$comment": "Scénarios. fleet = 'random' (générateur de operations.json) ou un programme de flights.json. events : 'at' (HH:MM) ou 'at_s' (secondes sim) ; 'flight'/'gate' sont traduits en rotation/stand. En mode distribué, c'est le nœud A qui joue les événements.",
+  "scenarios": [
+    {
+      "id": "default",
+      "description": "Étude : 6 avions tirés au hasard, aucun aléa (comparaison FCFS / MARGIN / AI).",
+      "fleet": "random",
+      "events": []
+    },
+    {
+      "id": "demo",
+      "description": "Étude + aléas : retard, stand fermé, panne, maintenance, alerte sécurité.",
+      "fleet": "random",
+      "events": [
+        {"at_s": 240,  "type": "FLIGHT_DELAY",      "data": {"rotation": "R4", "minutes": 25}},
+        {"at_s": 300,  "type": "STAND_UNAVAILABLE", "data": {"stand": "S6", "minutes": 20}},
+        {"at_s": 1500, "type": "VEHICLE_BREAKDOWN", "data": {"vehicle": "FUEL1"}},
+        {"at_s": 1800, "type": "MAINTENANCE_ALERT", "data": {"rotation": "R2", "extra_min": 8}},
+        {"at_s": 2400, "type": "SAFETY_ALERT",      "data": {"stand": "S2"}}
+      ]
+    },
+    {
+      "id": "tu701",
+      "description": "Scénario de référence du sujet : TU701 retardé de 20 min, G12 indisponible, file de sécurité de 120 personnes.",
+      "fleet": "morning_wave",
+      "resources": {"fuel": 3, "catering": 3, "tractor": 3, "cleaning": 3, "maintenance": 2, "baggage": 5},
+      "start": "09:10",
+      "warmup_to": "10:00",
+      "events": [
+        {"at": "10:05", "type": "FLIGHT_DELAY",      "flight": "TU701", "data": {"minutes": 20}},
+        {"at": "10:10", "type": "STAND_UNAVAILABLE", "gate": "G12",     "data": {"minutes": 30}},
+        {"at": "10:10", "type": "SECURITY_QUEUE",                       "data": {"persons": 120}}
+      ]
+    },
+    {
+      "id": "final",
+      "description": "Démonstration finale du sujet : TU701 +25 min, G12 indisponible, file de sécurité à 150 personnes.",
+      "fleet": "morning_wave",
+      "resources": {"fuel": 3, "catering": 3, "tractor": 3, "cleaning": 3, "maintenance": 2, "baggage": 5},
+      "start": "09:10",
+      "warmup_to": "10:00",
+      "events": [
+        {"at": "10:05", "type": "FLIGHT_DELAY",      "flight": "TU701", "data": {"minutes": 25}},
+        {"at": "10:06", "type": "STAND_UNAVAILABLE", "gate": "G12",     "data": {"minutes": 30}},
+        {"at": "10:07", "type": "SECURITY_QUEUE",                       "data": {"persons": 150}},
+        {"at": "10:30", "type": "SAFETY_ALERT",      "gate": "G13",     "data": {}}
+      ]
+    },
+    {
+      "id": "gates",
+      "description": "Concurrence sur les portes : G12 et G17 ferment en même temps, TU701 et TU702 demandent une nouvelle porte simultanément.",
+      "fleet": "morning_wave",
+      "resources": {"fuel": 3, "catering": 3, "tractor": 3, "cleaning": 3, "maintenance": 2, "baggage": 5},
+      "start": "09:10",
+      "warmup_to": "10:00",
+      "events": [
+        {"at": "10:10", "type": "STAND_UNAVAILABLE", "gate": "G12", "data": {"minutes": 40}},
+        {"at": "10:10", "type": "STAND_UNAVAILABLE", "gate": "G17", "data": {"minutes": 40}}
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "tu701",
+      "description": "Bouton « Scénario TU701 » du front : joué par A à partir de l'instant du clic. $next_arrival = prochain vol attendu.",
+      "events": [
+        {"after_s": 0,  "type": "FLIGHT_DELAY",      "flight": "$next_arrival",      "data": {"minutes": 25}},
+        {"after_s": 60, "type": "STAND_UNAVAILABLE", "gate": "$next_arrival_gate",   "data": {"minutes": 30}},
+        {"after_s": 90, "type": "SECURITY_QUEUE",                                     "data": {"persons": 150}}
+      ]
+    }
+  ]
+}

@@ -19,9 +19,9 @@ import type { Policy, VehicleType } from "./types";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-// ------------------------------------------------------------------ source (mock par défaut, ?live=ws://… sinon)
+// ------------------------------------------------------------------ source (mock par défaut ; ?live = gateway locale, ?live=ws://… sinon)
 const params = new URLSearchParams(location.search);
-const liveUrl = params.get("live");
+const liveUrl = params.has("live") ? params.get("live") || `ws://${location.hostname || "127.0.0.1"}:8765/` : null;
 const source: Source = liveUrl
   ? new LiveSource(liveUrl, (s) => { const c = $("conn"); c.hidden = false; c.textContent = s === "open" ? "Direct" : s === "connecting" ? "Connexion…" : "Déconnecté"; })
   : new MockSource();
