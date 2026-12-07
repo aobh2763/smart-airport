@@ -22,7 +22,8 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 
 // ------------------------------------------------------------------ source (mock par défaut ; ?live = gateway locale, ?live=ws://… sinon)
 const params = new URLSearchParams(location.search);
-const liveUrl = params.has("live") ? params.get("live") || `ws://${location.hostname || "127.0.0.1"}:8765/` : null;
+const wantLive = params.has("live") || (import.meta.env.VITE_LIVE === "1" && !params.has("sim"));   // image Docker : live par défaut
+const liveUrl = wantLive ? params.get("live") || `ws://${location.hostname || "127.0.0.1"}:8765/` : null;
 // badge de la barre du haut : système réel (Live) ou simulateur interne du navigateur
 const badge = (state: "sim" | "connecting" | "open" | "closed") => {
   const c = $("conn");

@@ -141,7 +141,7 @@ const CHAPTERS: Chapter[] = [
       <p>Essayez : passez en <b>FCFS</b>, lancez le scénario, puis comparez les départs ratés avec <b>AI</b>.</p>`,
   },
   {
-    id: "sched", title: "Ordonnancement RM, DM, EDF",
+    id: "sched", title: "Ordonnancement RM, DM, EDF", img: "sched",
     body: `<p>Le bouton <b>Ordonnancement</b> de la barre du haut (ou ${kbd("O")}) ouvre le diagramme de Gantt des tâches temps réel, calculé par le même algorithme que <code>rt/sched_sim.py</code> : un processeur, préemption, pas de 1 ms.</p>
       <ul>
         <li><b>Jeu de tâches</b> : l'exemple du sujet, (a) où RM échoue et EDF réussit, (b) une alerte à échéance courte (D &lt; T) que RM rate et que DM tient, (c) un jeu chargé.</li>

@@ -1,0 +1,10 @@
+services:
+  smart-airport:
+    build: .
+    image: smart-airport
+    ports:
+      - "5173:5173"   # visualisation 3D
+      - "8765:8765"   # passerelle : WebSocket + API REST (/api)
+    environment:
+      SCENARIO: tu701  # default | demo | tu701 | final | gates
+      POLICY: AI       # FCFS | MARGIN | AI

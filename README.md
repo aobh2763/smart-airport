@@ -302,3 +302,13 @@ metrics = airport.metrics()
 
 Les détails et sorties expérimentales se trouvent dans `docs/`, `rt/README.md`,
 `net/README.md` et `sync/README.md`.
+
+## Docker
+
+```bash
+docker compose up --build        # 5 nœuds + passerelle + visualisation 3D
+```
+
+Ouvrir http://localhost:5173 (connecté au système réel ; `?sim` pour le simulateur interne).
+Scénario et politique : variables `SCENARIO` et `POLICY` dans `docker-compose.yml`.
+Les ports 5173 et 8765 doivent être libres (arrêter `npm run dev` et `net.launcher` locaux).

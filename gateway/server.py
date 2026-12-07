@@ -464,7 +464,8 @@ async def amain(args) -> None:
     else:
         backend = BusBackend(hub, loop)
     server = Server(hub, backend, cfg.host, args.port or cfg.ws_port)
-    srv = await asyncio.start_server(server.handle, cfg.host, server.port, limit=1 << 20)
+    bind = os.environ.get("SA_GATEWAY_BIND", cfg.host)       # 0.0.0.0 dans le conteneur Docker
+    srv = await asyncio.start_server(server.handle, bind, server.port, limit=1 << 20)
     backend.start()
     print(f"[gateway] mode {backend.mode} : ws://{cfg.host}:{server.port}/  ·  API http://{cfg.host}:{server.port}/api",
           flush=True)
