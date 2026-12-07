@@ -26,7 +26,7 @@ NODES = ALL_NODES            # A..E + G (gateway)
 # Types autorisés : UNE seule liste, partagée par le moteur (sim/) et le bus TCP (net/).
 MESSAGE_TYPES = (
     "FLIGHT_DELAY", "MAINTENANCE_ALERT", "STAND_UNAVAILABLE", "VEHICLE_BREAKDOWN",
-    "SECURITY_QUEUE",
+    "SECURITY_QUEUE", "FLIGHT_ADDED",
     "JOB_STARTED", "JOB_COMPLETED", "JOB_LATE", "SAFETY_ALERT",
     "PREDICT_REQUEST", "RISK_UPDATED", "RESOURCE_REQUEST", "RESOURCE_GRANTED",
     "DISPATCH_ORDER", "DISPATCH_DECISION", "FLIGHT_DEPARTED", "FLIGHT_MISSED",
@@ -36,7 +36,8 @@ MESSAGE_TYPES = (
 
 # Événements qu'on peut injecter depuis l'extérieur (Airport.inject)
 INJECTABLE = ("FLIGHT_DELAY", "VEHICLE_BREAKDOWN", "STAND_UNAVAILABLE",
-              "SAFETY_ALERT", "MAINTENANCE_ALERT", "SECURITY_QUEUE")
+              "SAFETY_ALERT", "MAINTENANCE_ALERT", "SECURITY_QUEUE",
+              "FLIGHT_ADDED")
 
 ENVELOPE_KEYS = ("id", "type", "src", "ts", "data")
 

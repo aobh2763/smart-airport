@@ -164,7 +164,7 @@ def test_unknown_type_or_src_rejected():
 
 
 def test_all_spec_types_covered():
-    assert len(MESSAGE_TYPES) == 19 and "DISPATCH_DECISION" in MESSAGE_TYPES
+    assert len(MESSAGE_TYPES) == 20 and "DISPATCH_DECISION" in MESSAGE_TYPES
     assert {"STATE_SNAPSHOT", "CONTROL", "SECURITY_QUEUE"} <= set(MESSAGE_TYPES)
 
 

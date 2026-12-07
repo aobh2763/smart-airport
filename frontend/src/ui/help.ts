@@ -27,6 +27,7 @@ const CHAPTERS: Chapter[] = [
         <li><b>Tourner</b> : glisser avec le bouton gauche.</li>
         <li><b>Se déplacer</b> : glisser avec le bouton droit (ou deux doigts).</li>
         <li><b>Zoomer</b> : molette.</li>
+        <li><b>Avancer au clavier</b> : flèches ${kbd("↑")} ${kbd("↓")} ${kbd("←")} ${kbd("→")} (dans l'axe de la caméra) ; maintenir ${kbd("Maj")} pour aller trois fois plus vite.</li>
         <li><b>Vues prêtes</b> : ${kbd("1")} vue générale, ${kbd("2")} les portes, ${kbd("3")} la piste (aussi en bas à gauche).</li>
         <li><b>Suivre</b> un avion ou un véhicule : bouton <i>Suivre</i> de sa fiche, la caméra l'accompagne.</li>
         <li><b>Vue dégagée</b> : ${kbd("U")} masque toute l'interface (panneaux, étiquettes, anneaux) ; ${kbd("U")} de nouveau la réaffiche.</li>
@@ -89,6 +90,7 @@ const CHAPTERS: Chapter[] = [
         <tr><td>${ICON.alert}</td><td>${kbd("A")}</td><td><b>Alerte sécurité</b> sur une porte : toutes ses opérations s'arrêtent 2 min, priorité absolue.</td></tr>
         <tr><td>${ICON.wrench}</td><td>${kbd("P")}</td><td><b>Panne</b> : cliquez un véhicule pour l'immobiliser.</td></tr>
         <tr><td>${ICON.check}</td><td>${kbd("M")}</td><td><b>Maintenance</b> : cliquez un avion à sa porte, son contrôle dure 8 min de plus.</td></tr>
+        <tr><td>${ICON.plane}</td><td>${kbd("N")}</td><td><b>Avion</b> : cliquez une porte, un nouveau vol y arrive dès qu'elle est libre.</td></tr>
         <tr><td>${ICON.play}</td><td>${kbd("T")}</td><td><b>Scénario TU701</b> du sujet : retard de 25 min, sa porte fermée, puis une alerte sécurité.</td></tr>
       </table>`,
   },
@@ -125,6 +127,7 @@ const CHAPTERS: Chapter[] = [
             <li><b>AI</b> : combine le risque prédit par l'IA et la marge.</li>
           </ul></li>
         <li><b>☀ Ciel</b> : suit l'horloge ou force aube, midi, crépuscule, nuit.</li>
+        <li><b>Badge à gauche</b>, à côté du nom : <b style="color:var(--ok)">Live</b> = système distribué réel (nœuds A à E via la passerelle, adresse avec <code>?live</code>) ; <b style="color:var(--warn)">Simulateur</b> = simulateur interne du navigateur, sans les nœuds.</li>
       </ul>
       <p>Les alertes sécurité passent toujours en premier, quelle que soit la politique : l'IA aide à décider, elle ne remplace pas les règles de sécurité.</p>`,
   },
@@ -138,13 +141,26 @@ const CHAPTERS: Chapter[] = [
       <p>Essayez : passez en <b>FCFS</b>, lancez le scénario, puis comparez les départs ratés avec <b>AI</b>.</p>`,
   },
   {
+    id: "sched", title: "Ordonnancement RM, DM, EDF",
+    body: `<p>Le bouton <b>Ordonnancement</b> de la barre du haut (ou ${kbd("O")}) ouvre le diagramme de Gantt des tâches temps réel, calculé par le même algorithme que <code>rt/sched_sim.py</code> : un processeur, préemption, pas de 1 ms.</p>
+      <ul>
+        <li><b>Jeu de tâches</b> : l'exemple du sujet, (a) où RM échoue et EDF réussit, (b) une alerte à échéance courte (D &lt; T) que RM rate et que DM tient, (c) un jeu chargé.</li>
+        <li><b>Modifier</b> C, T ou D directement dans le tableau, ajouter ou supprimer une tâche : tout est recalculé.</li>
+        <li><b>RM</b>, <b>DM</b>, <b>EDF</b> ou <b>Comparer</b> les trois l'un au-dessus de l'autre.</li>
+        <li>Sur le diagramme : flèche montante = arrivée, flèche descendante = échéance, en <b style="color:var(--danger)">rouge</b> si elle est ratée. Survolez un bloc pour ses dates.</li>
+        <li><b>Analyse théorique</b> à gauche : utilisation U, borne de Liu et Layland, temps de réponse RTA en RM et en DM, test exact d'EDF.</li>
+      </ul>`,
+  },
+  {
     id: "keys", title: "Raccourcis clavier",
     body: `<table class="keys">
         <tr><td>${kbd("Espace")}</td><td>pause / reprise</td></tr>
         <tr><td>${kbd("1")} ${kbd("2")} ${kbd("3")}</td><td>vue générale, portes, piste</td></tr>
-        <tr><td>${kbd("V")} ${kbd("R")} ${kbd("F")} ${kbd("A")} ${kbd("P")} ${kbd("M")} ${kbd("T")}</td><td>outils : sélection, retarder, fermer, alerte, panne, maintenance, scénario</td></tr>
+        <tr><td>${kbd("↑")} ${kbd("↓")} ${kbd("←")} ${kbd("→")}</td><td>déplacer la caméra (avec ${kbd("Maj")} : plus vite)</td></tr>
+        <tr><td>${kbd("V")} ${kbd("R")} ${kbd("F")} ${kbd("A")} ${kbd("P")} ${kbd("M")} ${kbd("N")} ${kbd("T")}</td><td>outils : sélection, retarder, fermer, alerte, panne, maintenance, avion, scénario</td></tr>
         <tr><td>${kbd("Échap")}</td><td>annuler l'outil, puis fermer la fiche</td></tr>
         <tr><td>${kbd("H")}</td><td>ouvrir ou fermer cette aide</td></tr>
+        <tr><td>${kbd("O")}</td><td>ouvrir ou fermer le diagramme d'ordonnancement RM / DM / EDF</td></tr>
         <tr><td>${kbd("←")} ${kbd("→")}</td><td>chapitre précédent / suivant (dans l'aide)</td></tr>
         <tr><td>${kbd("U")}</td><td>masquer / réafficher toute l'interface (vue 3D seule, plein écran)</td></tr>
         <tr><td>${kbd("I")}</td><td>afficher les images par seconde</td></tr>

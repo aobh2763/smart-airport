@@ -136,3 +136,18 @@ def test_invariants_hold_throughout_run():
     while not ap.is_finished():
         ap.step(5)
         ap.check_invariants()
+
+
+def test_flight_added_arrives_after_stand_frees():
+    ap = Airport(seed=3, scenario="tu701")
+    ap.step(60)
+    stand = ap.rotations["R1"].stand
+    n = len(ap.rotations)
+    ap.inject("FLIGHT_ADDED", {"stand": stand, "model": "small"})
+    new = [r for r in ap.rotations.values()][n:]
+    assert len(new) == 1 and new[0].stand == stand
+    assert new[0].arrival >= ap.rotations["R1"].offblock + 300 - 1e-6
+    assert ap.flight_of[new[0].id] not in [ap.flight_of[r] for r in list(ap.rotations)[:n]]
+    ap.run(max_t=8 * 3600)
+    assert new[0].state in (RotationState.TAXI_OUT, RotationState.DEPARTED)
+    ap.check_invariants()

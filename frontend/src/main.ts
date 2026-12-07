@@ -13,6 +13,7 @@ import { Departures, Journal, MetricsBar, NetView } from "./ui/panels";
 import { Inspector, vehicleStatus } from "./ui/inspector";
 import { Tools } from "./ui/tools";
 import { Help } from "./ui/help";
+import { SchedView } from "./ui/sched";
 import { statusOf, type Names } from "./ui/format";
 import { VEHICLE_LABEL } from "./scene/vehicles";
 import type { Policy, VehicleType } from "./types";
@@ -22,9 +23,18 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 // ------------------------------------------------------------------ source (mock par défaut ; ?live = gateway locale, ?live=ws://… sinon)
 const params = new URLSearchParams(location.search);
 const liveUrl = params.has("live") ? params.get("live") || `ws://${location.hostname || "127.0.0.1"}:8765/` : null;
-const source: Source = liveUrl
-  ? new LiveSource(liveUrl, (s) => { const c = $("conn"); c.hidden = false; c.textContent = s === "open" ? "Direct" : s === "connecting" ? "Connexion…" : "Déconnecté"; })
-  : new MockSource();
+// badge de la barre du haut : système réel (Live) ou simulateur interne du navigateur
+const badge = (state: "sim" | "connecting" | "open" | "closed") => {
+  const c = $("conn");
+  c.hidden = false;
+  c.dataset.state = state;
+  c.textContent = { sim: "Simulateur", connecting: "Live · connexion…", open: "Live", closed: "Live · déconnecté" }[state];
+  c.title = state === "sim"
+    ? "Simulateur interne du navigateur (données non issues des nœuds). Ajoutez ?live à l'adresse pour le système réel."
+    : `Système distribué réel via la passerelle ${liveUrl}`;
+};
+const source: Source = liveUrl ? new LiveSource(liveUrl, badge) : new MockSource();
+if (!liveUrl) badge("sim");
 
 const store = new Store();
 const world = new World($("viewport"));
@@ -193,6 +203,8 @@ for (const id of ["departures", "journal"]) {
 // aide (manuel illustré, affiché à la première visite)
 const help = new Help();
 const showHelp = (on: boolean) => help.toggle(on);
+const sched = new SchedView();
+$("btn-sched").addEventListener("click", () => sched.toggle());
 $("btn-help").addEventListener("click", () => showHelp(!help.open));
 try { if (localStorage.getItem("sa-help-seen") === null) showHelp(true); } catch { showHelp(true); }
 
@@ -216,6 +228,7 @@ window.addEventListener("keydown", (e) => {
   else if (e.key === "i" || e.key === "I") fpsEl.hidden = !fpsEl.hidden;
   else if (e.key === "u" || e.key === "U") toggleHud();
   else if (e.key === "h" || e.key === "H") showHelp(!help.open);
+  else if (e.key === "o" || e.key === "O") { if (help.open) showHelp(false); sched.toggle(); }
   else if (e.key === "Escape") { if (tools.active !== "select") tools.set("select"); else if (help.open) showHelp(false); else if (!skyMenu.hidden) openSky(false); else select(null); }
 });
 

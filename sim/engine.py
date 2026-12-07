@@ -37,6 +37,7 @@ Décisions de modélisation (pour le rapport) :
 from __future__ import annotations
 
 import math
+import re
 import random
 import statistics
 import threading
@@ -59,7 +60,7 @@ from sim.sync import RWLock
 ACTIVE = (RotationState.AT_STAND, RotationState.PUSHBACK)
 SRC = {  # nœud émetteur logique de chaque type d'événement
     "FLIGHT_DELAY": "A", "STAND_UNAVAILABLE": "A", "SAFETY_ALERT": "A", "MAINTENANCE_ALERT": "A",
-    "SECURITY_QUEUE": "A",
+    "SECURITY_QUEUE": "A", "FLIGHT_ADDED": "A",
     "JOB_LATE": "B", "RESOURCE_REQUEST": "E", "FLIGHT_DEPARTED": "B", "FLIGHT_MISSED": "B",
     "RISK_UPDATED": "C",
     "RESOURCE_GRANTED": "D", "DISPATCH_DECISION": "D", "DISPATCH_ORDER": "D",
@@ -491,8 +492,44 @@ class Airport:
                     affected.append(rot.id)
             self._emit(events, name, {"persons": persons, "extra_min": round(extra / 60.0, 2),
                                       "affected": affected})
+        elif name == "FLIGHT_ADDED":
+            self._add_flight(data, events)
         else:
             raise ValueError(name)
+
+    def _add_flight(self, data: dict, events: List[dict]) -> None:
+        """Nouveau vol (outil « Avion » du front) : il arrive à la porte demandée dès qu'elle est
+        libre, au plus tôt dans `in_min` minutes. Modèle tiré selon les poids si non précisé."""
+        cfg = self.cfg
+        sid = data.get("stand") or (self._free_stands() or list(self.stands))[0]
+        if sid not in self.stands:
+            raise ValueError(f"porte inconnue : {sid!r}")
+        models = list(cfg.model_weights)
+        model = data.get("model") or self.rng.choices(models, [cfg.model_weights[m] for m in models])[0]
+        if model not in cfg.pax_range:
+            raise ValueError(f"modèle inconnu : {model!r}")
+        pax = int(data.get("pax") or self.rng.randint(*cfg.pax_range[model]))
+        # la porte se libère après le dernier vol qui y est attendu ou présent (+5 min de battement)
+        busy = [r.offblock for r in self.rotations.values()
+                if r.stand == sid and r.state in (RotationState.ARRIVING, *ACTIVE)]
+        arrival = max(self.t + float(data.get("in_min", 2.0)) * 60.0, max(busy, default=-math.inf) + 300.0)
+        offblock = arrival + float(data.get("turnaround_min", cfg.turnaround_min)) * 60.0
+        n = len(self.rotations) + 1
+        while f"R{n}" in self.rotations or f"A{n}" in self.aircraft:
+            n += 1
+        rid, aid = f"R{n}", f"A{n}"
+        nums = [int(re.sub(r"\D", "", f) or 0) for f in self.flight_of.values()]
+        flight = data.get("flight") or f"{cfg.flight_prefix}{max(nums, default=cfg.first_flight_number - 1) + 1}"
+        sx, sy = cfg.aircraft_spawn
+        self.aircraft[aid] = Aircraft(id=aid, model=model, pax=pax, x=sx, y=sy, heading=0.0)
+        self._in_path[rid] = self._arrival_path(self.stands[sid])
+        self.rotations[rid] = Rotation(id=rid, aircraft=aid, stand=sid, offblock=offblock,
+                                       jobs=J.draw_jobs(cfg, self.rng, model), arrival=arrival)
+        self.flight_of[rid] = flight
+        self.flight_info[rid] = {"flight": flight, "pax": pax, "added": True}
+        self._emit(events, "FLIGHT_ADDED", {"rotation": rid, "flight": flight, "model": model, "pax": pax,
+                                            "stand": sid, "arrival": arrival, "offblock": offblock})
+        self._note(f"{rid} ({flight}, {model}) ajouté : arrivée prévue au stand {sid}")
 
     def _set_stand_unavailable(self, sid: str, until: float) -> None:
         with self._stand_locks[sid]:

@@ -32,7 +32,8 @@
       "SAFETY_ALERT": ["E", "D"],
       "MAINTENANCE_ALERT": ["E", "B"],
       "VEHICLE_BREAKDOWN": ["E"],
-      "SECURITY_QUEUE": ["E", "B"]
+      "SECURITY_QUEUE": ["E", "B"],
+      "FLIGHT_ADDED": ["E"]
     },
     "mirror_queue": 2000,
     "send_retries": 20

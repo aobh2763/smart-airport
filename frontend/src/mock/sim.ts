@@ -449,7 +449,8 @@ export class MockAirport {
       ];
       if (onTime) this.counters.on_time++; else { this.counters.missed++; this.counters.delay_s += this.t - r.offblock; }
       this.log(onTime ? "FLIGHT_DEPARTED" : "FLIGHT_MISSED", "E", "B", { rotation: r.id, stand: r.stand, late_min: Math.max(0, (this.t - r.offblock) / 60) });
-      this.schedule(`TU${this.nextFlight++}`, r.stand, this.t + 300 + this.rng() * 900 + this.travelTime(r.stand));
+      if (![...this.rots.values()].some((x) => x.stand === r.stand && x.phase === "scheduled"))
+        this.schedule(`TU${this.nextFlight++}`, r.stand, this.t + 300 + this.rng() * 900 + this.travelTime(r.stand));
     }
   }
 
@@ -587,6 +588,18 @@ export class MockAirport {
         v.state = "BROKEN"; v.repairAt = this.t + REPAIR_S; v.job = null; v.target = null; v.rotation = null; v.goal = "none";
         v.drv.legs = []; v.drv.speed = 0;
         this.log("VEHICLE_BREAKDOWN", "E", "D", { vehicle: v.id });
+        return { ok: true };
+      }
+      case "FLIGHT_ADDED": {
+        const s = String(d.stand);
+        if (!LAYOUT.stands[s]) return { ok: false, error: "porte inconnue" };
+        // arrive dès que la porte est libre (dernier vol attendu ou présent + 5 min), au plus tôt dans 2 min
+        const busy = [...this.rots.values()].filter((x) => x.stand === s && ["scheduled", "approach", "rollout", "taxi_in", "stand", "pushback"].includes(x.phase)).map((x) => x.offblock);
+        const arrival = Math.max(this.t + 120 + this.travelTime(s), Math.max(-Infinity, ...busy) + 300);
+        const flight = `TU${this.nextFlight++}`;
+        this.schedule(flight, s, arrival);
+        const r = [...this.rots.values()].pop()!;
+        this.log("FLIGHT_ADDED", "A", "E", { rotation: r.id, flight, model: r.model, stand: s });
         return { ok: true };
       }
       case "MAINTENANCE_ALERT": {

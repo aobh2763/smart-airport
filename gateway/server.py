@@ -45,7 +45,7 @@ BIG_KEYS = ("rotations", "requests", "vehicle_slots", "busy_remaining", "table",
             "features", "models", "candidates")
 # destinataire logique des événements du moteur en mode autonome (pour la vue réseau)
 STANDALONE_DST = {"FLIGHT_DELAY": "B", "STAND_UNAVAILABLE": "E", "SAFETY_ALERT": "D",
-                  "MAINTENANCE_ALERT": "B", "SECURITY_QUEUE": "B", "JOB_LATE": "D",
+                  "MAINTENANCE_ALERT": "B", "FLIGHT_ADDED": "E", "SECURITY_QUEUE": "B", "JOB_LATE": "D",
                   "RESOURCE_REQUEST": "D", "FLIGHT_DEPARTED": "B", "FLIGHT_MISSED": "B",
                   "RISK_UPDATED": "D", "RESOURCE_GRANTED": "E", "DISPATCH_DECISION": "A",
                   "JOB_STARTED": "B", "JOB_COMPLETED": "B", "VEHICLE_BREAKDOWN": "D"}

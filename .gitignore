@@ -40,3 +40,5 @@ frontend/public/replays/*
 .DS_Store
 Thumbs.db
 .directory
+
+report/

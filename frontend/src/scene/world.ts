@@ -44,9 +44,11 @@ export class World {
   private sky: Mesh<SphereGeometry, ShaderMaterial>;
   private stars: Points<BufferGeometry, PointsMaterial>;
   private focusTarget: Vector3 | null = null;
+  private arrows = new Set<string>();
+  private lastFrame = performance.now();
 
   constructor(private host: HTMLElement) {
-    this.renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    this.renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance", logarithmicDepthBuffer: true })   // pas de z-fighting entre couches du sol;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.toneMapping = ACESFilmicToneMapping;
@@ -107,6 +109,17 @@ export class World {
     this.stars = new Points(g, new PointsMaterial({ color: 0xdfe6f2, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false, blending: AdditiveBlending }));
     this.scene.add(this.stars);
 
+    // flèches du clavier : déplacement de la caméra au sol (Maj = plus vite)
+    const ARROWS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
+    window.addEventListener("keydown", (e) => {
+      if (!ARROWS.includes(e.key) || (e.target instanceof Element && e.target.closest("input, select, textarea")) || document.querySelector(".help:not([hidden]), .sched:not([hidden])")) return;
+      e.preventDefault();
+      this.arrows.add(e.key);
+      if (e.shiftKey) this.arrows.add("Shift"); else this.arrows.delete("Shift");
+    });
+    window.addEventListener("keyup", (e) => { this.arrows.delete(e.key); if (e.key === "Shift") this.arrows.delete("Shift"); });
+    window.addEventListener("blur", () => this.arrows.clear());
+
     new ResizeObserver(() => this.resize()).observe(host);
     this.resize();
   }
@@ -148,7 +161,29 @@ export class World {
   /** Caméra attachée à un objet : la cible suit l'objet, la caméra garde son décalage. */
   follow: (() => Vector3 | null) | null = null;
 
+  /** Déplacement au clavier : avant/arrière dans l'axe de la caméra projeté au sol, gauche/droite latéral. */
+  private moveWithArrows(dt: number) {
+    const a = this.arrows;
+    const fwd = (a.has("ArrowUp") ? 1 : 0) - (a.has("ArrowDown") ? 1 : 0);
+    const side = (a.has("ArrowRight") ? 1 : 0) - (a.has("ArrowLeft") ? 1 : 0);
+    if (!fwd && !side) return;
+    const dir = new Vector3().subVectors(this.controls.target, this.camera.position).setY(0);
+    if (dir.lengthSq() < 1e-6) return;
+    dir.normalize();
+    const right = new Vector3(-dir.z, 0, dir.x);
+    const dist = this.camera.position.distanceTo(this.controls.target);
+    const speed = Math.max(40, dist * 0.9) * (a.has("Shift") ? 3 : 1);
+    const d = dir.multiplyScalar(fwd).add(right.multiplyScalar(side)).normalize().multiplyScalar(speed * dt);
+    this.focusTarget = null;
+    this.follow = null;
+    this.controls.target.add(d);
+    this.camera.position.add(d);
+  }
+
   render() {
+    const now = performance.now();
+    this.moveWithArrows(Math.min(0.1, (now - this.lastFrame) / 1000));
+    this.lastFrame = now;
     if (this.follow) {
       const p = this.follow();
       if (p) { const d = p.clone().sub(this.controls.target).multiplyScalar(0.15); this.controls.target.add(d); this.camera.position.add(d); }

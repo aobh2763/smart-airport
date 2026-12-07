@@ -109,3 +109,72 @@ describe("simulateur factice", () => {
     expect(sim.snapshot().vehicles.some((v) => (v.served ?? 0) > 0)).toBe(true);
   });
 });
+
+describe("outil Avion (FLIGHT_ADDED)", () => {
+  it("ajoute un vol qui rejoint sa porte après le vol en place", () => {
+    const sim = new MockAirport(4);
+    const before = sim.snapshot().rotations.length;
+    expect(sim.command({ kind: "inject", name: "FLIGHT_ADDED", data: { stand: "S1" } }).ok).toBe(true);
+    const added = sim.snapshot().rotations.at(-1)!;
+    expect(sim.snapshot().rotations.length).toBe(before + 1);
+    expect(added.stand).toBe("S1");
+    let reached = false;
+    for (let i = 0; i < 4 * 3600 && !reached; i++) {
+      sim.advance(1);
+      reached = sim.snapshot().rotations.find((r) => r.id === added.id)?.state === "AT_STAND";
+    }
+    expect(reached).toBe(true);
+  });
+});
+
+describe("simulateur d'ordonnancement (portage de rt/sched_sim.py)", async () => {
+  const { simulate, rta, edfFeasible } = await import("../sched/sim");
+  const sets = (await import("../../../data/rt_tasks.json")).default.task_sets as { id: string; tasks: any[] }[];
+  const set = (id: string) => sets.find((s) => s.id === id)!.tasks;
+  const misses = (r: ReturnType<typeof simulate>, name: string) => r.jobs.filter((j) => j.missed && r.tasks[j.ti].name === name).length;
+  it("exemple du sujet : RTA RM = 5 / 15 / 40 ms", () => {
+    expect(rta(set("sujet"), "RM").map((x) => x.R)).toEqual([5, 15, 40]);
+    expect(simulate(set("sujet"), "RM").jobs.some((j) => j.missed)).toBe(false);
+  });
+  it("exemple (a) : RM rate T2, EDF tient", () => {
+    expect(misses(simulate(set("a"), "RM"), "T2")).toBeGreaterThan(0);
+    expect(simulate(set("a"), "EDF").jobs.some((j) => j.missed)).toBe(false);
+    expect(edfFeasible(set("a")).ok).toBe(true);
+  });
+  it("exemple (b) : RM rate l'alerte, DM la tient", () => {
+    expect(misses(simulate(set("b"), "RM"), "ALERTE")).toBeGreaterThan(0);
+    expect(simulate(set("b"), "DM").jobs.some((j) => j.missed)).toBe(false);
+  });
+});
+
+describe("dock : chaque outil produit une commande acceptée", () => {
+  it("retarder, fermer, alerte, panne, maintenance, avion, scénario", () => {
+    const sim = new MockAirport(7);
+    const snap = () => sim.snapshot();
+    const inj = (name: string, data: Record<string, unknown>) => sim.command({ kind: "inject", name: name as any, data });
+    // Retarder : mêmes candidats que la liste de l'outil (vols attendus, pas encore visibles)
+    const ac = new Set(snap().aircraft.map((a) => a.id));
+    const waiting = snap().rotations.filter((r) => r.state === "ARRIVING" && !ac.has(r.aircraft));
+    expect(waiting.length).toBeGreaterThan(0);
+    expect(inj("FLIGHT_DELAY", { rotation: waiting[0].id, minutes: 10 }).ok).toBe(true);
+    // Fermer porte / Alerte : sur une porte
+    expect(inj("STAND_UNAVAILABLE", { stand: "S3", minutes: 20 }).ok).toBe(true);
+    expect(inj("SAFETY_ALERT", { stand: "S4" }).ok).toBe(true);
+    // Panne : un véhicule non en panne
+    const v = snap().vehicles.find((x) => x.state !== "BROKEN")!;
+    expect(inj("VEHICLE_BREAKDOWN", { vehicle: v.id }).ok).toBe(true);
+    expect(snap().vehicles.find((x) => x.id === v.id)!.state).toBe("BROKEN");
+    // Maintenance : avion au contact dont le contrôle n'est pas terminé
+    let target = null as null | string;
+    for (let i = 0; i < 3600 && !target; i++) {
+      sim.advance(1);
+      target = snap().rotations.find((r) => r.state === "AT_STAND" && r.jobs.find((j) => j.name === "check")?.status !== "DONE")?.id ?? null;
+    }
+    expect(target).not.toBeNull();
+    expect(inj("MAINTENANCE_ALERT", { rotation: target, extra_min: 8 }).ok).toBe(true);
+    // Avion et scénario
+    expect(inj("FLIGHT_ADDED", { stand: "S2" }).ok).toBe(true);
+    expect(sim.command({ kind: "scenario", name: "tu701" }).ok).toBe(true);
+    for (let i = 0; i < 600; i++) sim.advance(1);   // les événements programmés du scénario s'exécutent sans erreur
+  });
+});
